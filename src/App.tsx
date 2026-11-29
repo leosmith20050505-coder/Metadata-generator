@@ -16,21 +16,12 @@ import {
   Play,
   Square,
   CheckSquare,
-  Monitor,
-  FolderOpen,
-  Globe,
 } from 'lucide-react';
 import { SidebarNav } from './components/SidebarNav';
 import { PlatformProfileModal } from './components/PlatformProfileModal';
 import { BatchImageJob } from './components/BatchQueuePanel';
 import { BulkEditModal } from './components/BulkEditModal';
 import { ImageResultCard } from './components/ImageResultCard';
-import {
-  DesktopAppModal,
-  DesktopStatusBar,
-  usePWAInstall,
-} from './components/DesktopAppModal';
-import { buildDesktopLauncherZipBundle } from './utils/desktopPackageBuilder';
 import {
   AdobeStockCategory,
   ContentType,
@@ -72,17 +63,17 @@ import {
 } from './utils/xmpEmbedder';
 
 const LOCAL_METADATA_CACHE_KEY = 'adobe_stock_studio_metadata_cache_v4';
+const SUPPORTED_TWO_PROFILES = DEFAULT_PLATFORM_PROFILES.filter(
+  (p) => p.id === 'adobe-stock' || p.id === 'zedge'
+);
 
 export default function App() {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
-  const folderInputRef = useRef<HTMLInputElement | null>(null);
-  const { isInstallable, isInstalled, isIOS, install: installPWA } = usePWAInstall();
 
   // Theme & Layout state
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState<boolean>(false);
   const [isDragOver, setIsDragOver] = useState<boolean>(false);
-  const [isDesktopModalOpen, setIsDesktopModalOpen] = useState<boolean>(false);
 
   // Local Metadata Cache keyed by image signature so identical images are not re-sent repeatedly
   const [metadataCache, setMetadataCache] = useState<Record<string, StockMetadataResult>>(() => {
@@ -104,15 +95,11 @@ export default function App() {
     }
   }, [metadataCache]);
 
-  // 19 Platform Profiles state (user-configurable)
-  const [profiles, setProfiles] = useState<PlatformProfile[]>(DEFAULT_PLATFORM_PROFILES);
+  // Platform Profiles state (Adobe Stock & Zedge only)
+  const [profiles, setProfiles] = useState<PlatformProfile[]>(SUPPORTED_TWO_PROFILES);
   const [selectedPlatformIds, setSelectedPlatformIds] = useState<PlatformId[]>([
     'adobe-stock',
-    'shutterstock',
-    'freepik',
-    'vecteezy',
     'zedge',
-    'universal',
   ]);
   const [activePlatformTab, setActivePlatformTab] = useState<PlatformId>('adobe-stock');
   const [isProfileModalOpen, setIsProfileModalOpen] = useState<boolean>(false);
@@ -1108,71 +1095,6 @@ export default function App() {
     ? 'bg-white border-slate-300 text-slate-900'
     : 'bg-[#0B101B] border-[#1B263B] text-slate-100';
 
-  const handleDownloadDesktopBundle = () => {
-    const appOrigin = typeof window !== 'undefined' ? window.location.origin : 'http://localhost:3000';
-    const zipBytes = buildDesktopLauncherZipBundle(appOrigin);
-    const blob = new Blob([zipBytes as BlobPart], { type: 'application/zip' });
-    downloadBlob(blob, 'Adobe-Stock-Metadata-Studio-Desktop-App.zip');
-    showToast(
-      'Downloaded Desktop App Package (.zip) with Windows .bat, macOS/Linux .command launcher, and Electron wrapper.'
-    );
-  };
-
-  // Global Desktop Keyboard Shortcuts & Electron Native Menu Event Listeners
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement | null;
-      const isInputFocused =
-        target &&
-        (target.tagName === 'INPUT' ||
-          target.tagName === 'TEXTAREA' ||
-          target.tagName === 'SELECT' ||
-          target.isContentEditable);
-
-      if ((e.ctrlKey || e.metaKey) && !isInputFocused) {
-        const key = e.key.toLowerCase();
-        if (key === 'o' && e.shiftKey) {
-          e.preventDefault();
-          folderInputRef.current?.click();
-        } else if (key === 'o' && !e.shiftKey) {
-          e.preventDefault();
-          fileInputRef.current?.click();
-        } else if (key === 'g' && !e.shiftKey) {
-          e.preventDefault();
-          runQueue('pending');
-        } else if (key === 'e' && e.shiftKey) {
-          e.preventDefault();
-          handleExportAllPlatformsZip();
-        } else if (key === 'e' && !e.shiftKey) {
-          e.preventDefault();
-          handleExportPlatformCSV(activeProfile);
-        }
-      }
-    };
-
-    const onOpenFiles = () => fileInputRef.current?.click();
-    const onOpenFolder = () => folderInputRef.current?.click();
-    const onGenerate = () => runQueue('pending');
-    const onExportCsv = () => handleExportPlatformCSV(activeProfile);
-    const onExportZip = () => handleExportAllPlatformsZip();
-
-    window.addEventListener('keydown', onKeyDown);
-    window.addEventListener('desktop:open-files', onOpenFiles);
-    window.addEventListener('desktop:open-folder', onOpenFolder);
-    window.addEventListener('desktop:generate', onGenerate);
-    window.addEventListener('desktop:export-csv', onExportCsv);
-    window.addEventListener('desktop:export-zip', onExportZip);
-
-    return () => {
-      window.removeEventListener('keydown', onKeyDown);
-      window.removeEventListener('desktop:open-files', onOpenFiles);
-      window.removeEventListener('desktop:open-folder', onOpenFolder);
-      window.removeEventListener('desktop:generate', onGenerate);
-      window.removeEventListener('desktop:export-csv', onExportCsv);
-      window.removeEventListener('desktop:export-zip', onExportZip);
-    };
-  });
-
   return (
     <div data-theme={theme} className={`min-h-screen flex flex-col ${appBg}`}>
       {/* Hidden File Input for Drag & Drop and Upload Buttons */}
@@ -1190,26 +1112,11 @@ export default function App() {
         aria-label="Upload stock image files"
       />
 
-      {/* Hidden Folder Input for Desktop Folder Batch Import */}
-      <input
-        ref={folderInputRef}
-        type="file"
-        multiple
-        {...({ webkitdirectory: '', directory: '' } as React.InputHTMLAttributes<HTMLInputElement>)}
-        onChange={(e) => {
-          const folderFiles = Array.from(e.target.files || []);
-          if (folderFiles.length > 0) handleFilesSelect(folderFiles);
-          e.target.value = '';
-        }}
-        className="sr-only"
-        aria-label="Import desktop image folder"
-      />
-
-      {/* 1. DESKTOP APPLICATION TITLEBAR & MENU BAR */}
+      {/* 1. TOP NAVIGATION HEADER */}
       <header
         className={`h-11 border-b px-3 sm:px-4 sticky top-0 z-40 flex items-center justify-between gap-2 ${topNavBg}`}
       >
-        {/* Left: Mobile Sidebar Toggle + Logo + App Name + Desktop Menu Actions */}
+        {/* Left: Mobile Sidebar Toggle + Logo + App Name */}
         <div className="flex items-center gap-2.5 min-w-0">
           <button
             type="button"
@@ -1225,41 +1132,12 @@ export default function App() {
               AS
             </div>
             <span className="text-xs sm:text-sm font-bold tracking-tight truncate">
-              Adobe Stock Metadata Studio
+              Adobe Stock &amp; Zedge Metadata Studio
             </span>
-            <span className="hidden md:inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-sky-950/80 border border-sky-700/60 text-sky-300 font-mono text-[10px]">
-              <Monitor className="w-2.5 h-2.5" />
-              <span>DESKTOP</span>
-            </span>
-          </div>
-
-          {/* Desktop Quick File Menu Actions */}
-          <div className="hidden xl:flex items-center gap-1 pl-2 border-l border-[#1E2A3D]">
-            <button
-              type="button"
-              onClick={() => fileInputRef.current?.click()}
-              title="Open Images (Ctrl+O)"
-              className="px-2 py-1 rounded hover:bg-[#162238] text-[11px] text-slate-300 hover:text-white inline-flex items-center gap-1 cursor-pointer"
-            >
-              <Upload className="w-3 h-3 text-sky-400" />
-              <span>Open Files</span>
-              <kbd className="text-[9px] font-mono text-slate-500">Ctrl+O</kbd>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => folderInputRef.current?.click()}
-              title="Import Local Folder (Ctrl+Shift+O)"
-              className="px-2 py-1 rounded hover:bg-[#162238] text-[11px] text-slate-300 hover:text-white inline-flex items-center gap-1 cursor-pointer"
-            >
-              <FolderOpen className="w-3 h-3 text-amber-400" />
-              <span>Import Folder</span>
-              <kbd className="text-[9px] font-mono text-slate-500">Ctrl+Shift+O</kbd>
-            </button>
           </div>
         </div>
 
-        {/* Right: Metadata Generator, Install/Download Desktop App & Theme Toggle */}
+        {/* Right: Metadata Generator & Theme Toggle */}
         <nav
           aria-label="Top Studio Navigation"
           className="flex items-center gap-1.5 overflow-x-auto"
@@ -1268,28 +1146,6 @@ export default function App() {
             <Sparkles className="w-3 h-3" />
             <span>Metadata Generator</span>
           </span>
-
-          <button
-            type="button"
-            data-testid="open-github-host-modal-btn"
-            onClick={() => setIsDesktopModalOpen(true)}
-            title="Push project to GitHub & auto-host on GitHub Pages"
-            className="px-2.5 py-1 rounded text-[11px] font-semibold whitespace-nowrap inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-500 text-white shadow-2xs cursor-pointer"
-          >
-            <Globe className="w-3 h-3" />
-            <span>GitHub Host</span>
-          </button>
-
-          <button
-            type="button"
-            data-testid="open-desktop-app-modal-btn"
-            onClick={() => setIsDesktopModalOpen(true)}
-            title="Install or download standalone Desktop Application for Windows, macOS, and Linux"
-            className="px-2.5 py-1 rounded text-[11px] font-semibold whitespace-nowrap inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white shadow-2xs cursor-pointer"
-          >
-            <Monitor className="w-3 h-3" />
-            <span>{isInstalled ? 'Desktop App Active' : 'Get Desktop App'}</span>
-          </button>
 
           {/* Theme Toggle */}
           <button
@@ -1396,7 +1252,7 @@ export default function App() {
                   AI Stock Metadata Generator
                 </h1>
                 <p className="text-[11px] text-slate-400">
-                  Generate SEO titles, descriptions, and ordered keywords across 19 stock marketplaces
+                  Generate SEO titles, descriptions, and prioritized Top 10 keywords for Adobe Stock &amp; Zedge
                 </p>
               </div>
 
@@ -1415,7 +1271,7 @@ export default function App() {
               </div>
             </div>
 
-            {/* UPLOAD WORKSPACE CARD (19 Marketplace Selector Buttons + Bordered Drag & Drop Box) */}
+            {/* UPLOAD WORKSPACE CARD (Adobe Stock & Zedge Selector Buttons + Bordered Drag & Drop Box) */}
             <section
               aria-label="Upload Workspace and Marketplace Selector"
               className={`rounded-md border p-4 flex flex-col gap-3.5 ${workspaceCardBg}`}
@@ -1425,7 +1281,7 @@ export default function App() {
                 <div className="flex items-center gap-2">
                   <span className="text-xs font-bold text-slate-200">Upload Workspace</span>
                   <span className="px-2 py-0.5 rounded bg-[#11192A] border border-[#1E2A3D] text-[10px] font-mono text-sky-400">
-                    {selectedPlatformIds.length} / 19 Platforms Active
+                    {selectedPlatformIds.length} / {profiles.length} Platforms Active
                   </span>
                 </div>
 
@@ -1455,17 +1311,7 @@ export default function App() {
                     onClick={() => setSelectedPlatformIds(profiles.map((p) => p.id))}
                     className="px-2 py-1 rounded bg-[#0D1422] hover:bg-[#162238] border border-[#1E2A3D] text-[10px] font-medium text-slate-300 cursor-pointer"
                   >
-                    All 19
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSelectedPlatformIds(['universal']);
-                      setActivePlatformTab('universal');
-                    }}
-                    className="px-2 py-1 rounded bg-[#0D1422] hover:bg-[#162238] border border-[#1E2A3D] text-[10px] font-medium text-slate-300 cursor-pointer"
-                  >
-                    General / Universal
+                    Both Platforms
                   </button>
                 </div>
               </div>
@@ -1573,16 +1419,6 @@ export default function App() {
                   >
                     <Upload className="w-3.5 h-3.5" />
                     <span>Upload Images</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    data-testid="import-desktop-folder-btn"
-                    onClick={() => folderInputRef.current?.click()}
-                    className="px-3 py-1.5 rounded bg-[#162032] hover:bg-[#1E2D45] border border-[#26354D] text-amber-300 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
-                  >
-                    <FolderOpen className="w-3.5 h-3.5" />
-                    <span>Import Folder</span>
                   </button>
 
                   <button
@@ -1817,28 +1653,6 @@ export default function App() {
         </main>
       </div>
 
-      {/* Bottom Desktop Status Bar */}
-      <DesktopStatusBar
-        filesCount={jobs.length}
-        completedCount={completedJobsCount}
-        pendingCount={pendingJobsCount}
-        activeModel={generatorSettings.cloudModel}
-        activePlatformName={activeProfile.name}
-        isLight={isLight}
-        onOpenDesktopModal={() => setIsDesktopModalOpen(true)}
-      />
-
-      {/* Desktop App Setup & Shortcuts Modal */}
-      <DesktopAppModal
-        isOpen={isDesktopModalOpen}
-        onClose={() => setIsDesktopModalOpen(false)}
-        isInstallable={isInstallable}
-        isInstalled={isInstalled}
-        isIOS={isIOS}
-        onInstallPWA={installPWA}
-        onDownloadDesktopBundle={handleDownloadDesktopBundle}
-      />
-
       {/* Platform Rules Configuration Modal */}
       <PlatformProfileModal
         isOpen={isProfileModalOpen}
@@ -1852,9 +1666,9 @@ export default function App() {
           showToast(`Updated metadata rules for ${updatedProfile.name}.`);
         }}
         onResetAllProfiles={() => {
-          setProfiles(DEFAULT_PLATFORM_PROFILES);
+          setProfiles(SUPPORTED_TWO_PROFILES);
           setIsProfileModalOpen(false);
-          showToast('Reset all 19 platform metadata profiles to default rules.');
+          showToast('Reset Adobe Stock and Zedge metadata profiles to default rules.');
         }}
       />
 

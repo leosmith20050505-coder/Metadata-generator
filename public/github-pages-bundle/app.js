@@ -11648,26 +11648,6 @@ var Download = createLucideIcon("download", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var ExternalLink = createLucideIcon("external-link", [
-	["path", {
-		d: "M15 3h6v6",
-		key: "1q9fwt"
-	}],
-	["path", {
-		d: "M10 14 21 3",
-		key: "gplh6r"
-	}],
-	["path", {
-		d: "M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6",
-		key: "a6xqqp"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
 var FileArchive = createLucideIcon("file-archive", [
 	["path", {
 		d: "M10 12v-1",
@@ -11694,116 +11674,6 @@ var FileArchive = createLucideIcon("file-archive", [
 		cy: "20",
 		r: "2",
 		key: "1xzdoj"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var FolderOpen = createLucideIcon("folder-open", [["path", {
-	d: "m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2",
-	key: "usdka0"
-}]]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var Globe = createLucideIcon("globe", [
-	["circle", {
-		cx: "12",
-		cy: "12",
-		r: "10",
-		key: "1mglay"
-	}],
-	["path", {
-		d: "M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20",
-		key: "13o1zl"
-	}],
-	["path", {
-		d: "M2 12h20",
-		key: "9i4pu4"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var Keyboard = createLucideIcon("keyboard", [
-	["path", {
-		d: "M10 8h.01",
-		key: "1r9ogq"
-	}],
-	["path", {
-		d: "M12 12h.01",
-		key: "1mp3jc"
-	}],
-	["path", {
-		d: "M14 8h.01",
-		key: "1primd"
-	}],
-	["path", {
-		d: "M16 12h.01",
-		key: "1l6xoz"
-	}],
-	["path", {
-		d: "M18 8h.01",
-		key: "emo2bl"
-	}],
-	["path", {
-		d: "M6 8h.01",
-		key: "x9i8wu"
-	}],
-	["path", {
-		d: "M7 16h10",
-		key: "wp8him"
-	}],
-	["path", {
-		d: "M8 12h.01",
-		key: "czm47f"
-	}],
-	["rect", {
-		width: "20",
-		height: "16",
-		x: "2",
-		y: "4",
-		rx: "2",
-		key: "18n3k1"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var Monitor = createLucideIcon("monitor", [
-	["rect", {
-		width: "20",
-		height: "14",
-		x: "2",
-		y: "3",
-		rx: "2",
-		key: "48i651"
-	}],
-	["line", {
-		x1: "8",
-		x2: "16",
-		y1: "21",
-		y2: "21",
-		key: "1svkeh"
-	}],
-	["line", {
-		x1: "12",
-		x2: "12",
-		y1: "17",
-		y2: "21",
-		key: "vw1qmm"
 	}]
 ]);
 /**
@@ -12059,19 +11929,6 @@ var Sun = createLucideIcon("sun", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var Terminal = createLucideIcon("terminal", [["path", {
-	d: "M12 19h8",
-	key: "baeox8"
-}], ["path", {
-	d: "m4 17 6-6-6-6",
-	key: "1yngyt"
-}]]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
 var Trash2 = createLucideIcon("trash-2", [
 	["path", {
 		d: "M10 11v6",
@@ -12112,66 +11969,6 @@ var Upload = createLucideIcon("upload", [
 	["path", {
 		d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4",
 		key: "ih7n3h"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var WifiOff = createLucideIcon("wifi-off", [
-	["path", {
-		d: "M12 20h.01",
-		key: "zekei9"
-	}],
-	["path", {
-		d: "M8.5 16.429a5 5 0 0 1 7 0",
-		key: "1bycff"
-	}],
-	["path", {
-		d: "M5 12.859a10 10 0 0 1 5.17-2.69",
-		key: "1dl1wf"
-	}],
-	["path", {
-		d: "M19 12.859a10 10 0 0 0-2.007-1.523",
-		key: "4k23kn"
-	}],
-	["path", {
-		d: "M2 8.82a15 15 0 0 1 4.177-2.643",
-		key: "1grhjp"
-	}],
-	["path", {
-		d: "M22 8.82a15 15 0 0 0-11.288-3.764",
-		key: "z3jwby"
-	}],
-	["path", {
-		d: "m2 2 20 20",
-		key: "1ooewy"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var Wifi = createLucideIcon("wifi", [
-	["path", {
-		d: "M12 20h.01",
-		key: "zekei9"
-	}],
-	["path", {
-		d: "M2 8.82a15 15 0 0 1 20 0",
-		key: "dnpr2z"
-	}],
-	["path", {
-		d: "M5 12.859a10 10 0 0 1 14 0",
-		key: "1x1e6c"
-	}],
-	["path", {
-		d: "M8.5 16.429a5 5 0 0 1 7 0",
-		key: "1bycff"
 	}]
 ]);
 /**
@@ -16465,761 +16262,6 @@ function buildAllPlatformsZipBundle(records, selectedProfiles) {
 	});
 	return buildZipArchive(entries);
 }
-// src/utils/desktopPackageBuilder.ts
-var DESKTOP_KEYBOARD_SHORTCUTS = [
-	{
-		keys: "Ctrl + O",
-		macKeys: "⌘ + O",
-		label: "Open Images",
-		description: "Open file picker to add JPG, PNG, WEBP, SVG, TIFF, or MP4 files."
-	},
-	{
-		keys: "Ctrl + Shift + O",
-		macKeys: "⌘ + ⇧ + O",
-		label: "Import Folder",
-		description: "Load an entire local desktop folder of stock images into the batch queue."
-	},
-	{
-		keys: "Ctrl + G",
-		macKeys: "⌘ + G",
-		label: "Generate Metadata",
-		description: "Run full-image Gemini Vision analysis on pending or selected images."
-	},
-	{
-		keys: "Ctrl + E",
-		macKeys: "⌘ + E",
-		label: "Export CSV",
-		description: "Download CSV metadata file formatted for the active stock marketplace."
-	},
-	{
-		keys: "Ctrl + Shift + E",
-		macKeys: "⌘ + ⇧ + E",
-		label: "Export All ZIP",
-		description: "Download multi-marketplace ZIP bundle containing CSVs, Excel workbook, and JSON."
-	}
-];
-function buildDesktopLauncherZipBundle(appOriginUrl) {
-	const cleanUrl = (appOriginUrl || "http://localhost:3000").trim();
-	const windowsBat = `@echo off
-title Adobe Stock Metadata Studio — Desktop Application
-echo Launching Adobe Stock Metadata Studio in Native Desktop App Window...
-
-where msedge >nul 2>nul
-if %ERRORLEVEL% EQU 0 (
-  start "" msedge --app="${cleanUrl}" --window-size=1480,920
-  exit /b 0
-)
-
-if exist "%ProgramFiles(x86)%\\Microsoft\\Edge\\Application\\msedge.exe" (
-  start "" "%ProgramFiles(x86)%\\Microsoft\\Edge\\Application\\msedge.exe" --app="${cleanUrl}" --window-size=1480,920
-  exit /b 0
-)
-
-if exist "%ProgramFiles%\\Google\\Chrome\\Application\\chrome.exe" (
-  start "" "%ProgramFiles%\\Google\\Chrome\\Application\\chrome.exe" --app="${cleanUrl}" --window-size=1480,920
-  exit /b 0
-)
-
-start "" "${cleanUrl}"
-`;
-	const macCommand = `#!/bin/bash
-# Adobe Stock Metadata Studio — macOS / Linux Desktop App Launcher
-APP_URL="${cleanUrl}"
-
-if [ -d "/Applications/Google Chrome.app" ]; then
-  /Applications/Google\\ Chrome.app/Contents/MacOS/Google\\ Chrome --app="$APP_URL" --window-size=1480,920 >/dev/null 2>&1 &
-  exit 0
-elif [ -d "/Applications/Microsoft Edge.app" ]; then
-  /Applications/Microsoft\\ Edge.app/Contents/MacOS/Microsoft\\ Edge --app="$APP_URL" --window-size=1480,920 >/dev/null 2>&1 &
-  exit 0
-elif command -v google-chrome >/dev/null 2>&1; then
-  google-chrome --app="$APP_URL" --window-size=1480,920 >/dev/null 2>&1 &
-  exit 0
-else
-  open "$APP_URL" 2>/dev/null || xdg-open "$APP_URL" 2>/dev/null
-fi
-`;
-	const electronMainCjs = `const { app, BrowserWindow, Menu, shell } = require('electron');
-
-const APP_URL = process.env.STOCK_STUDIO_URL || '${cleanUrl}';
-
-function createDesktopWindow() {
-  const win = new BrowserWindow({
-    width: 1480,
-    height: 920,
-    minWidth: 1024,
-    minHeight: 680,
-    backgroundColor: '#06090F',
-    title: 'Adobe Stock Metadata Studio — Desktop Application',
-    webPreferences: {
-      contextIsolation: true,
-      nodeIntegration: false,
-    },
-  });
-
-  win.loadURL(APP_URL);
-  win.webContents.setWindowOpenHandler(({ url }) => {
-    shell.openExternal(url);
-    return { action: 'deny' };
-  });
-}
-
-app.whenReady().then(createDesktopWindow);
-app.on('window-all-closed', () => {
-  if (process.platform !== 'darwin') app.quit();
-});
-`;
-	const desktopReadme = `======================================================================
-ADOBE STOCK METADATA STUDIO — DESKTOP APPLICATION PACKAGE
-======================================================================
-
-OPTION 1: INSTANT NATIVE DESKTOP LAUNCHER (NO INSTALL REQUIRED)
-----------------------------------------------------------------------
-- Windows: Double-click "Launch-Stock-Metadata-Desktop.bat"
-  Opens Adobe Stock Metadata Studio in a dedicated frameless Desktop
-  App Window (1480x920) with taskbar pinning support.
-
-- macOS / Linux: Double-click "Launch-Stock-Metadata-Desktop.command"
-  (On macOS, run: chmod +x Launch-Stock-Metadata-Desktop.command)
-
-OPTION 2: INSTALL AS STANDALONE DESKTOP PWA
-----------------------------------------------------------------------
-1. Open ${cleanUrl} in Google Chrome or Microsoft Edge.
-2. Click "Install Desktop App" in the top bar (or the install icon
-   on the right side of the browser address bar).
-3. The app installs to your Windows Start Menu / Desktop or macOS
-   Applications folder and launches in its own native window.
-
-OPTION 3: RUN LOCAL ELECTRON DESKTOP APP
-----------------------------------------------------------------------
-1. In your project folder, run:
-   npm install
-   npm run dev
-2. In a second terminal, run:
-   npx electron electron/main.cjs
-
-DESKTOP KEYBOARD SHORTCUTS
-----------------------------------------------------------------------
-- Ctrl + O (Cmd + O)           : Open Images
-- Ctrl + Shift + O             : Import Local Image Folder
-- Ctrl + G (Cmd + G)           : Generate Metadata (Full-Image Vision)
-- Ctrl + E (Cmd + E)           : Export Active Marketplace CSV
-- Ctrl + Shift + E             : Export All 19 Marketplaces ZIP
-======================================================================
-`;
-	return buildZipArchive([
-		{
-			name: "Launch-Stock-Metadata-Desktop.bat",
-			content: windowsBat
-		},
-		{
-			name: "Launch-Stock-Metadata-Desktop.command",
-			content: macCommand
-		},
-		{
-			name: "electron/main.cjs",
-			content: electronMainCjs
-		},
-		{
-			name: "DESKTOP-README.txt",
-			content: desktopReadme
-		}
-	]);
-}
-function buildGitHubPushCommands(githubUsername, repoName) {
-	const cleanUsername = (githubUsername || "your-github-username").trim().replace(/[^a-zA-Z0-9-]/g, "");
-	const cleanRepo = (repoName || "stock-metadata-studio").trim().replace(/[^a-zA-Z0-9._-]/g, "");
-	const repoUrl = `https://github.com/${cleanUsername}/${cleanRepo}.git`;
-	return {
-		cleanUsername,
-		cleanRepo,
-		repoUrl,
-		pagesUrl: `https://${cleanUsername}.github.io/${cleanRepo}/`,
-		gitCommands: `git init
-git add .
-git commit -m "Deploy Adobe Stock Metadata Studio to GitHub Pages"
-git branch -M main
-git remote add origin ${repoUrl}
-git push -u origin main`
-	};
-}
-function buildGitHubPagesDeploymentZipBundle(githubUsername, repoName, backendApiUrl = "") {
-	const { cleanUsername, cleanRepo, repoUrl, pagesUrl, gitCommands } = buildGitHubPushCommands(githubUsername, repoName);
-	const workflowYaml = `name: Deploy Adobe Stock Metadata Studio to GitHub Pages
-
-on:
-  push:
-    branches:
-      - main
-      - master
-  workflow_dispatch:
-
-permissions:
-  contents: write
-  pages: write
-  id-token: write
-
-concurrency:
-  group: "pages"
-  cancel-in-progress: true
-
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Ensure static site bundle in ./docs is ready
-        run: |
-          mkdir -p docs
-          if [ ! -f docs/index.html ]; then
-            cp index.html docs/index.html
-          fi
-          cp docs/index.html docs/404.html
-          touch docs/.nojekyll
-
-      - name: Publish pre-built site to gh-pages branch
-        continue-on-error: true
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git --work-tree docs checkout --orphan gh-pages-temp
-          git --work-tree docs add --all
-          git --work-tree docs commit -m "Deploy pre-built static site to GitHub Pages"
-          git push origin HEAD:gh-pages --force
-          git checkout -f \${{ github.ref_name }}
-
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-        continue-on-error: true
-        with:
-          enablement: true
-
-      - name: Upload GitHub Pages artifact
-        uses: actions/upload-pages-artifact@v3
-        continue-on-error: true
-        with:
-          path: './docs'
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
-        continue-on-error: true
-`;
-	const guideMd = `# Host Adobe Stock Metadata Studio on GitHub Pages
-
-## 1. Push This Project to Your GitHub Repository (${repoUrl})
-Create a new repository named \`${cleanRepo}\` on GitHub (https://github.com/new), then run these commands in your project folder:
-
-\`\`\`bash
-${gitCommands}
-\`\`\`
-
-## 2. Enable GitHub Pages (One-Time Setup)
-1. Open your repository on GitHub: \`https://github.com/${cleanUsername}/${cleanRepo}\`
-2. Go to **Settings** -> **Pages** (in the left sidebar).
-3. Under **Build and deployment** -> **Source**, select **GitHub Actions**.
-4. The workflow \`.github/workflows/deploy-github-pages.yml\` will automatically build \`dist/\` and publish your site!
-
-## 3. Your Live GitHub Pages URL
-Once the GitHub Action finishes (~60 seconds), your site will be live at:
-${pagesUrl}
-
-## 4. Connecting Cloud Gemini Vision API on GitHub Pages (Optional)
-- By default, GitHub Pages hosts static frontend files and automatically runs the built-in **Local Browser AI Engine** when no backend server is connected.
-- To use your full-stack **Cloud Gemini Vision Server** from GitHub Pages, go to **Settings -> Secrets and variables -> Actions -> Variables** in your GitHub repository and add a Repository Variable:
-  - Name: \`VITE_API_BASE_URL\`
-  - Value: \`${backendApiUrl.trim() || "https://your-backend-server.run.app"}\`
-`;
-	return buildZipArchive([
-		{
-			name: ".github/workflows/deploy-github-pages.yml",
-			content: workflowYaml
-		},
-		{
-			name: "public/.nojekyll",
-			content: ""
-		},
-		{
-			name: "GITHUB-HOSTING-GUIDE.md",
-			content: guideMd
-		}
-	]);
-}
-// src/components/DesktopAppModal.tsx
-function usePWAInstall() {
-	const [deferredPrompt, setDeferredPrompt] = (0, import_react.useState)(null);
-	const [isInstalled, setIsInstalled] = (0, import_react.useState)(false);
-	const [isIOS, setIsIOS] = (0, import_react.useState)(false);
-	(0, import_react.useEffect)(() => {
-		const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.matchMedia("(display-mode: window-controls-overlay)").matches || window.navigator.standalone === true;
-		setIsInstalled(isStandalone);
-		const userAgent = window.navigator.userAgent.toLowerCase();
-		const isIOSDevice = /iphone|ipad|ipod/.test(userAgent);
-		setIsIOS(isIOSDevice);
-		const handleBeforeInstallPrompt = (e) => {
-			e.preventDefault();
-			setDeferredPrompt(e);
-		};
-		const handleAppInstalled = () => {
-			setIsInstalled(true);
-			setDeferredPrompt(null);
-		};
-		window.addEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
-		window.addEventListener("appinstalled", handleAppInstalled);
-		return () => {
-			window.removeEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
-			window.removeEventListener("appinstalled", handleAppInstalled);
-		};
-	}, []);
-	const install = async () => {
-		if (!deferredPrompt) return false;
-		await deferredPrompt.prompt();
-		const { outcome } = await deferredPrompt.userChoice;
-		if (outcome === "accepted") {
-			setIsInstalled(true);
-			setDeferredPrompt(null);
-			return true;
-		}
-		return false;
-	};
-	return {
-		isInstallable: !!deferredPrompt,
-		isInstalled,
-		isIOS,
-		install
-	};
-}
-function useOnlineStatus() {
-	const [isOnline, setIsOnline] = (0, import_react.useState)(typeof navigator !== "undefined" ? navigator.onLine : true);
-	(0, import_react.useEffect)(() => {
-		const handleOnline = () => setIsOnline(true);
-		const handleOffline = () => setIsOnline(false);
-		window.addEventListener("online", handleOnline);
-		window.addEventListener("offline", handleOffline);
-		return () => {
-			window.removeEventListener("online", handleOnline);
-			window.removeEventListener("offline", handleOffline);
-		};
-	}, []);
-	return isOnline;
-}
-var DesktopAppModal = ({ isOpen, onClose, isInstallable, isInstalled, isIOS, onInstallPWA, onDownloadDesktopBundle }) => {
-	const [githubUser, setGithubUser] = (0, import_react.useState)("leosmith20050505-coder");
-	const [githubRepo, setGithubRepo] = (0, import_react.useState)("Metadata-generator");
-	const [copiedGitCmds, setCopiedGitCmds] = (0, import_react.useState)(false);
-	if (!isOpen) return null;
-	const appUrl = typeof window !== "undefined" ? window.location.origin : "http://localhost:3000";
-	const ghInfo = buildGitHubPushCommands(githubUser, githubRepo);
-	const handleCopyGitCommands = async () => {
-		try {
-			await navigator.clipboard.writeText(ghInfo.gitCommands);
-			setCopiedGitCmds(true);
-			setTimeout(() => setCopiedGitCmds(false), 2500);
-		} catch {}
-	};
-	const handleDownloadGitHubKit = () => {
-		const zipBytes = buildGitHubPagesDeploymentZipBundle(githubUser, githubRepo, appUrl);
-		const blob = new Blob([zipBytes], { type: "application/zip" });
-		const url = URL.createObjectURL(blob);
-		const a = document.createElement("a");
-		a.href = url;
-		a.download = `GitHub-Pages-Deploy-Kit-${ghInfo.cleanRepo}.zip`;
-		document.body.appendChild(a);
-		a.click();
-		document.body.removeChild(a);
-		URL.revokeObjectURL(url);
-	};
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		role: "dialog",
-		"aria-modal": "true",
-		"aria-label": "GitHub Pages Hosting and Desktop Application Setup",
-		className: "fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "w-full max-w-2xl rounded-md border border-[#1E2A3D] bg-[#0B101B] text-slate-100 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]",
-			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "px-4 py-3 border-b border-[#1A2333] bg-[#080D17] flex items-center justify-between",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center gap-2",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "w-7 h-7 rounded bg-[#0284C7] text-white flex items-center justify-center",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Globe, { className: "w-4 h-4" })
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-							className: "text-sm font-bold tracking-tight",
-							children: "GitHub Pages Hosting & Desktop App Setup"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "text-[11px] text-slate-400",
-							children: "Push to GitHub & auto-host on GitHub Pages, or install as a Desktop App"
-						})] })]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-						type: "button",
-						"data-testid": "close-desktop-app-modal",
-						onClick: onClose,
-						"aria-label": "Close Desktop Application Modal",
-						className: "p-1.5 rounded text-slate-400 hover:text-white hover:bg-[#162238] cursor-pointer",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "w-4 h-4" })
-					})]
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "p-4 overflow-y-auto flex flex-col gap-4 text-xs",
-					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "rounded border border-emerald-800/70 bg-emerald-950/25 p-3.5 flex flex-col gap-3",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "flex items-start justify-between gap-2",
-									children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-											className: "px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[10px] font-mono font-bold uppercase",
-											children: "GitHub Pages Ready (.github/workflows/deploy-github-pages.yml included)"
-										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-											className: "text-xs sm:text-sm font-bold text-white mt-1.5",
-											children: "1. Push to GitHub & Host on GitHub Pages"
-										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-											className: "text-[11px] text-slate-300 mt-0.5 leading-relaxed",
-											children: [
-												"This project is pre-configured with relative asset paths (",
-												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
-													className: "text-emerald-300 font-mono",
-													children: "base: './'"
-												}),
-												"), ",
-												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
-													className: "text-emerald-300 font-mono",
-													children: ".nojekyll"
-												}),
-												", and an automated ",
-												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "GitHub Actions" }),
-												" workflow that builds and deploys to GitHub Pages on every push to ",
-												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
-													className: "text-emerald-300 font-mono",
-													children: "main"
-												}),
-												"."
-											]
-										})
-									] })
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "grid grid-cols-1 sm:grid-cols-2 gap-2.5",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
-										htmlFor: "gh-username-input",
-										className: "block text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1",
-										children: "Your GitHub Username"
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-										id: "gh-username-input",
-										"data-testid": "gh-username-input",
-										type: "text",
-										value: githubUser,
-										onChange: (e) => setGithubUser(e.target.value),
-										placeholder: "e.g. leosmith2005",
-										className: "w-full px-2.5 py-1.5 rounded bg-[#070B13] border border-[#1E2A3D] text-slate-100 text-xs font-mono focus:outline-none focus:border-emerald-500"
-									})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
-										htmlFor: "gh-repo-input",
-										className: "block text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1",
-										children: "Repository Name"
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-										id: "gh-repo-input",
-										"data-testid": "gh-repo-input",
-										type: "text",
-										value: githubRepo,
-										onChange: (e) => setGithubRepo(e.target.value),
-										placeholder: "e.g. stock-metadata-studio",
-										className: "w-full px-2.5 py-1.5 rounded bg-[#070B13] border border-[#1E2A3D] text-slate-100 text-xs font-mono focus:outline-none focus:border-emerald-500"
-									})] })]
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "rounded border border-[#1E2A3D] bg-[#06090F] p-2.5 flex flex-col gap-1.5",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "flex items-center justify-between",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-											className: "text-[10px] font-mono text-slate-400 flex items-center gap-1.5",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Terminal, { className: "w-3 h-3 text-emerald-400" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Terminal Commands to Push Your Site to GitHub:" })]
-										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-											type: "button",
-											"data-testid": "copy-git-commands-btn",
-											onClick: handleCopyGitCommands,
-											className: "px-2 py-0.5 rounded bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 text-[10px] font-semibold inline-flex items-center gap-1 cursor-pointer",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, { className: "w-3 h-3" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: copiedGitCmds ? "Copied Commands!" : "Copy Git Commands" })]
-										})]
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("pre", {
-										"data-testid": "git-commands-preview",
-										className: "text-[11px] font-mono text-emerald-300 overflow-x-auto whitespace-pre leading-relaxed select-all",
-										children: ghInfo.gitCommands
-									})]
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "rounded border border-[#1E2A3D] bg-[#070B13] px-3 py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "text-[11px] text-slate-300",
-										children: [
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-												className: "text-slate-400",
-												children: "Your GitHub Pages Live URL: "
-											}),
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
-												className: "text-emerald-300 font-mono break-all",
-												children: ghInfo.pagesUrl
-											}),
-											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-												className: "text-[10px] text-slate-400 mt-0.5",
-												children: [
-													"In GitHub Repo: Go to ",
-													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "Settings → Pages → Source" }),
-													" and select ",
-													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "GitHub Actions" }),
-													"."
-												]
-											})
-										]
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-										type: "button",
-										"data-testid": "download-github-kit-btn",
-										onClick: handleDownloadGitHubKit,
-										className: "px-3 py-1.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold inline-flex items-center gap-1.5 shrink-0 cursor-pointer",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Download GitHub Pages Kit (.zip)" })]
-									})]
-								})
-							]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "rounded border border-sky-800/70 bg-sky-950/30 p-3.5 flex flex-col gap-2.5",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "flex items-start justify-between gap-2",
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "px-2 py-0.5 rounded bg-sky-500/20 border border-sky-500/40 text-sky-300 text-[10px] font-mono font-bold uppercase",
-										children: "Windows / macOS / Linux Desktop App"
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-										className: "text-xs sm:text-sm font-bold text-white mt-1.5",
-										children: "2. Download Desktop App Launcher & Electron Package (.zip)"
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-										className: "text-[11px] text-slate-300 mt-0.5 leading-relaxed",
-										children: [
-											"Includes a one-click Windows Desktop Launcher (",
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
-												className: "text-sky-300 font-mono",
-												children: "Launch-Stock-Metadata-Desktop.bat"
-											}),
-											"), macOS/Linux Launcher (",
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
-												className: "text-sky-300 font-mono",
-												children: ".command"
-											}),
-											"), and Electron Desktop Wrapper (",
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
-												className: "text-sky-300 font-mono",
-												children: "electron/main.cjs"
-											}),
-											") that opens a dedicated 1480×920 native desktop window."
-										]
-									})
-								] })
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex flex-wrap items-center gap-2 pt-1",
-								children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-										type: "button",
-										"data-testid": "download-desktop-bundle-btn",
-										onClick: onDownloadDesktopBundle,
-										className: "px-3.5 py-2 rounded bg-[#0284C7] hover:bg-[#0369A1] text-white text-xs font-semibold inline-flex items-center gap-1.5 shadow-2xs cursor-pointer",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Download Desktop App Package (.zip)" })]
-									}),
-									isInstallable && !isInstalled && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-										type: "button",
-										"data-testid": "install-pwa-desktop-btn",
-										onClick: () => {
-											onInstallPWA();
-										},
-										className: "px-3.5 py-2 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold inline-flex items-center gap-1.5 shadow-2xs cursor-pointer",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Monitor, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "One-Click Install Desktop App" })]
-									}),
-									isInstalled && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-										className: "px-3 py-1.5 rounded bg-emerald-950/80 border border-emerald-700/60 text-emerald-300 text-[11px] font-semibold inline-flex items-center gap-1.5",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Running in Installed Desktop App Mode" })]
-									})
-								]
-							})]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "rounded border border-[#1E2A3D] bg-[#070B13] p-3.5 flex flex-col gap-2",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h3", {
-								className: "text-xs font-bold text-slate-200 flex items-center gap-1.5",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExternalLink, { className: "w-3.5 h-3.5 text-sky-400" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "3. Install Directly to Start Menu / Desktop Dock (PWA)" })]
-							}), isIOS ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-								className: "text-[11px] text-slate-300 leading-relaxed",
-								children: [
-									"On Safari: Tap the ",
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "Share" }),
-									" button in the toolbar and choose",
-									" ",
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "Add to Home Screen / Add to Dock" }),
-									" to run as a standalone app."
-								]
-							}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-								className: "text-[11px] text-slate-300 leading-relaxed",
-								children: [
-									"Open",
-									" ",
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
-										href: appUrl,
-										target: "_blank",
-										rel: "noopener noreferrer",
-										className: "text-sky-400 underline font-mono break-all",
-										children: appUrl
-									}),
-									" ",
-									"(or your GitHub Pages URL ",
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
-										className: "text-emerald-300 font-mono",
-										children: ghInfo.pagesUrl
-									}),
-									") in Chrome or Edge and click the",
-									" ",
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "Install Adobe Stock Metadata Studio Desktop" }),
-									" icon in the address bar to pin it directly to your Windows Taskbar, Start Menu, or macOS Applications Dock."
-								]
-							})]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "rounded border border-[#1E2A3D] bg-[#070B13] p-3.5 flex flex-col gap-2.5",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-center justify-between",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h3", {
-									className: "text-xs font-bold text-slate-200 flex items-center gap-1.5",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Keyboard, { className: "w-3.5 h-3.5 text-amber-400" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Desktop Keyboard Shortcuts" })]
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "text-[10px] font-mono text-slate-400",
-									children: "Active across main workspace"
-								})]
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "grid grid-cols-1 sm:grid-cols-2 gap-2",
-								children: DESKTOP_KEYBOARD_SHORTCUTS.map((sc) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "rounded border border-[#1A2333] bg-[#0B101B] p-2 flex items-start justify-between gap-2",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-										className: "text-[11px] font-semibold text-slate-200",
-										children: sc.label
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-										className: "text-[10px] text-slate-400 leading-tight mt-0.5",
-										children: sc.description
-									})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("kbd", {
-										className: "px-1.5 py-0.5 rounded bg-[#162032] border border-[#26354D] text-sky-300 font-mono text-[10px] shrink-0",
-										children: sc.keys
-									})]
-								}, sc.keys))
-							})]
-						})
-					]
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "px-4 py-2.5 border-t border-[#1A2333] bg-[#080D17] flex items-center justify-between text-[11px]",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-						className: "text-slate-400 flex items-center gap-1.5",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FolderOpen, { className: "w-3.5 h-3.5 text-sky-400" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Supports GitHub Pages static hosting, desktop folder batch import & offline caching" })]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-						type: "button",
-						onClick: onClose,
-						className: "px-3 py-1 rounded bg-[#162032] hover:bg-[#1E2D45] border border-[#26354D] text-slate-200 font-medium cursor-pointer",
-						children: "Done"
-					})]
-				})
-			]
-		})
-	});
-};
-var DesktopStatusBar = ({ filesCount, completedCount, pendingCount, activeModel, activePlatformName, isLight, onOpenDesktopModal }) => {
-	const isOnline = useOnlineStatus();
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("footer", {
-		"aria-label": "Desktop Application Status Bar",
-		className: `h-7 border-t px-3 text-[10px] font-mono flex items-center justify-between gap-2 select-none sticky bottom-0 z-30 ${isLight ? "bg-slate-200 border-slate-300 text-slate-700" : "bg-[#070B13] border-[#1A2333] text-slate-400"}`,
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "flex items-center gap-3 min-w-0 truncate",
-			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-					className: `inline-flex items-center gap-1 font-semibold ${isOnline ? "text-emerald-400" : "text-amber-400"}`,
-					children: [isOnline ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Wifi, { className: "w-3 h-3" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(WifiOff, { className: "w-3 h-3" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: isOnline ? "ONLINE · DESKTOP READY" : "OFFLINE · CACHED MODE" })]
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-					className: "hidden sm:inline text-slate-600",
-					children: "|"
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-					className: "hidden sm:inline text-sky-400",
-					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "w-2.5 h-2.5 inline mr-1" }),
-						"Engine: ",
-						activeModel
-					]
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-					className: "hidden md:inline text-slate-600",
-					children: "|"
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-					className: "hidden md:inline",
-					children: ["Target: ", /* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", {
-						className: "text-slate-200",
-						children: activePlatformName
-					})]
-				})
-			]
-		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "flex items-center gap-3 shrink-0",
-			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-					className: "hidden lg:inline text-slate-400",
-					children: [
-						"Shortcuts: ",
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("kbd", {
-							className: "text-sky-300",
-							children: "Ctrl+O"
-						}),
-						" Files ·",
-						" ",
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("kbd", {
-							className: "text-sky-300",
-							children: "Ctrl+Shift+O"
-						}),
-						" Folder ·",
-						" ",
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("kbd", {
-							className: "text-sky-300",
-							children: "Ctrl+G"
-						}),
-						" Generate ·",
-						" ",
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("kbd", {
-							className: "text-sky-300",
-							children: "Ctrl+E"
-						}),
-						" Export"
-					]
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
-					"Queue: ",
-					completedCount,
-					"/",
-					filesCount,
-					" Done (",
-					pendingCount,
-					" Pending)"
-				] }),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-					type: "button",
-					onClick: onOpenDesktopModal,
-					className: "text-sky-400 hover:text-sky-300 underline cursor-pointer",
-					children: "Desktop App"
-				})
-			]
-		})]
-	});
-};
 // src/utils/sampleCanvasImage.ts
 var SAMPLE_STOCK_ASSETS = [
 	{
@@ -17640,14 +16682,12 @@ function embedXmpMetadataInImage(imageBytes, mimeType, metadata) {
 }
 // src/App.tsx
 var LOCAL_METADATA_CACHE_KEY = "adobe_stock_studio_metadata_cache_v4";
+var SUPPORTED_TWO_PROFILES = DEFAULT_PLATFORM_PROFILES.filter((p) => p.id === "adobe-stock" || p.id === "zedge");
 function App() {
 	const fileInputRef = (0, import_react.useRef)(null);
-	const folderInputRef = (0, import_react.useRef)(null);
-	const { isInstallable, isInstalled, isIOS, install: installPWA } = usePWAInstall();
 	const [theme, setTheme] = (0, import_react.useState)("dark");
 	const [isMobileSidebarOpen, setIsMobileSidebarOpen] = (0, import_react.useState)(false);
 	const [isDragOver, setIsDragOver] = (0, import_react.useState)(false);
-	const [isDesktopModalOpen, setIsDesktopModalOpen] = (0, import_react.useState)(false);
 	const [metadataCache, setMetadataCache] = (0, import_react.useState)(() => {
 		try {
 			const raw = localStorage.getItem(LOCAL_METADATA_CACHE_KEY);
@@ -17663,15 +16703,8 @@ function App() {
 			localStorage.setItem(LOCAL_METADATA_CACHE_KEY, JSON.stringify(metadataCache));
 		} catch {}
 	}, [metadataCache]);
-	const [profiles, setProfiles] = (0, import_react.useState)(DEFAULT_PLATFORM_PROFILES);
-	const [selectedPlatformIds, setSelectedPlatformIds] = (0, import_react.useState)([
-		"adobe-stock",
-		"shutterstock",
-		"freepik",
-		"vecteezy",
-		"zedge",
-		"universal"
-	]);
+	const [profiles, setProfiles] = (0, import_react.useState)(SUPPORTED_TWO_PROFILES);
+	const [selectedPlatformIds, setSelectedPlatformIds] = (0, import_react.useState)(["adobe-stock", "zedge"]);
 	const [activePlatformTab, setActivePlatformTab] = (0, import_react.useState)("adobe-stock");
 	const [isProfileModalOpen, setIsProfileModalOpen] = (0, import_react.useState)(false);
 	const [configTargetPlatformId, setConfigTargetPlatformId] = (0, import_react.useState)("adobe-stock");
@@ -18419,56 +17452,6 @@ function App() {
 	const appBg = isLight ? "bg-slate-50 text-slate-900" : "bg-[#06090F] text-slate-100";
 	const topNavBg = isLight ? "bg-white border-slate-300 text-slate-900" : "bg-[#080D17] border-[#1A2333] text-slate-100";
 	const workspaceCardBg = isLight ? "bg-white border-slate-300 text-slate-900" : "bg-[#0B101B] border-[#1B263B] text-slate-100";
-	const handleDownloadDesktopBundle = () => {
-		const zipBytes = buildDesktopLauncherZipBundle(typeof window !== "undefined" ? window.location.origin : "http://localhost:3000");
-		const blob = new Blob([zipBytes], { type: "application/zip" });
-		downloadBlob(blob, "Adobe-Stock-Metadata-Studio-Desktop-App.zip");
-		showToast("Downloaded Desktop App Package (.zip) with Windows .bat, macOS/Linux .command launcher, and Electron wrapper.");
-	};
-	(0, import_react.useEffect)(() => {
-		const onKeyDown = (e) => {
-			const target = e.target;
-			const isInputFocused = target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT" || target.isContentEditable);
-			if ((e.ctrlKey || e.metaKey) && !isInputFocused) {
-				const key = e.key.toLowerCase();
-				if (key === "o" && e.shiftKey) {
-					e.preventDefault();
-					folderInputRef.current?.click();
-				} else if (key === "o" && !e.shiftKey) {
-					e.preventDefault();
-					fileInputRef.current?.click();
-				} else if (key === "g" && !e.shiftKey) {
-					e.preventDefault();
-					runQueue("pending");
-				} else if (key === "e" && e.shiftKey) {
-					e.preventDefault();
-					handleExportAllPlatformsZip();
-				} else if (key === "e" && !e.shiftKey) {
-					e.preventDefault();
-					handleExportPlatformCSV(activeProfile);
-				}
-			}
-		};
-		const onOpenFiles = () => fileInputRef.current?.click();
-		const onOpenFolder = () => folderInputRef.current?.click();
-		const onGenerate = () => runQueue("pending");
-		const onExportCsv = () => handleExportPlatformCSV(activeProfile);
-		const onExportZip = () => handleExportAllPlatformsZip();
-		window.addEventListener("keydown", onKeyDown);
-		window.addEventListener("desktop:open-files", onOpenFiles);
-		window.addEventListener("desktop:open-folder", onOpenFolder);
-		window.addEventListener("desktop:generate", onGenerate);
-		window.addEventListener("desktop:export-csv", onExportCsv);
-		window.addEventListener("desktop:export-zip", onExportZip);
-		return () => {
-			window.removeEventListener("keydown", onKeyDown);
-			window.removeEventListener("desktop:open-files", onOpenFiles);
-			window.removeEventListener("desktop:open-folder", onOpenFolder);
-			window.removeEventListener("desktop:generate", onGenerate);
-			window.removeEventListener("desktop:export-csv", onExportCsv);
-			window.removeEventListener("desktop:export-zip", onExportZip);
-		};
-	});
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		"data-theme": theme,
 		className: `min-h-screen flex flex-col ${appBg}`,
@@ -18486,113 +17469,40 @@ function App() {
 				className: "sr-only",
 				"aria-label": "Upload stock image files"
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-				ref: folderInputRef,
-				type: "file",
-				multiple: true,
-				webkitdirectory: "",
-				directory: "",
-				onChange: (e) => {
-					const folderFiles = Array.from(e.target.files || []);
-					if (folderFiles.length > 0) handleFilesSelect(folderFiles);
-					e.target.value = "";
-				},
-				className: "sr-only",
-				"aria-label": "Import desktop image folder"
-			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
 				className: `h-11 border-b px-3 sm:px-4 sticky top-0 z-40 flex items-center justify-between gap-2 ${topNavBg}`,
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex items-center gap-2.5 min-w-0",
-					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-							type: "button",
-							onClick: () => setIsMobileSidebarOpen(true),
-							"aria-label": "Open Configuration Sidebar",
-							className: "lg:hidden p-1.5 rounded bg-[#0D1422] border border-[#1E2A3D] text-slate-300 hover:text-white cursor-pointer",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SlidersVertical, { className: "w-3.5 h-3.5" })
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex items-center gap-2 min-w-0 text-left",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "w-6 h-6 rounded bg-[#0284C7] text-white font-bold text-xs flex items-center justify-center shrink-0 shadow-2xs",
-									children: "AS"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "text-xs sm:text-sm font-bold tracking-tight truncate",
-									children: "Adobe Stock Metadata Studio"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-									className: "hidden md:inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-sky-950/80 border border-sky-700/60 text-sky-300 font-mono text-[10px]",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Monitor, { className: "w-2.5 h-2.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "DESKTOP" })]
-								})
-							]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "hidden xl:flex items-center gap-1 pl-2 border-l border-[#1E2A3D]",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-								type: "button",
-								onClick: () => fileInputRef.current?.click(),
-								title: "Open Images (Ctrl+O)",
-								className: "px-2 py-1 rounded hover:bg-[#162238] text-[11px] text-slate-300 hover:text-white inline-flex items-center gap-1 cursor-pointer",
-								children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "w-3 h-3 text-sky-400" }),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Open Files" }),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("kbd", {
-										className: "text-[9px] font-mono text-slate-500",
-										children: "Ctrl+O"
-									})
-								]
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-								type: "button",
-								onClick: () => folderInputRef.current?.click(),
-								title: "Import Local Folder (Ctrl+Shift+O)",
-								className: "px-2 py-1 rounded hover:bg-[#162238] text-[11px] text-slate-300 hover:text-white inline-flex items-center gap-1 cursor-pointer",
-								children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FolderOpen, { className: "w-3 h-3 text-amber-400" }),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Import Folder" }),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("kbd", {
-										className: "text-[9px] font-mono text-slate-500",
-										children: "Ctrl+Shift+O"
-									})
-								]
-							})]
-						})
-					]
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => setIsMobileSidebarOpen(true),
+						"aria-label": "Open Configuration Sidebar",
+						className: "lg:hidden p-1.5 rounded bg-[#0D1422] border border-[#1E2A3D] text-slate-300 hover:text-white cursor-pointer",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SlidersVertical, { className: "w-3.5 h-3.5" })
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center gap-2 min-w-0 text-left",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "w-6 h-6 rounded bg-[#0284C7] text-white font-bold text-xs flex items-center justify-center shrink-0 shadow-2xs",
+							children: "AS"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "text-xs sm:text-sm font-bold tracking-tight truncate",
+							children: "Adobe Stock & Zedge Metadata Studio"
+						})]
+					})]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("nav", {
 					"aria-label": "Top Studio Navigation",
 					className: "flex items-center gap-1.5 overflow-x-auto",
-					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-							className: "px-2.5 py-1 rounded text-[11px] font-semibold whitespace-nowrap inline-flex items-center gap-1.5 bg-[#0284C7] text-white",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "w-3 h-3" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Metadata Generator" })]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-							type: "button",
-							"data-testid": "open-github-host-modal-btn",
-							onClick: () => setIsDesktopModalOpen(true),
-							title: "Push project to GitHub & auto-host on GitHub Pages",
-							className: "px-2.5 py-1 rounded text-[11px] font-semibold whitespace-nowrap inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-500 text-white shadow-2xs cursor-pointer",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Globe, { className: "w-3 h-3" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "GitHub Host" })]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-							type: "button",
-							"data-testid": "open-desktop-app-modal-btn",
-							onClick: () => setIsDesktopModalOpen(true),
-							title: "Install or download standalone Desktop Application for Windows, macOS, and Linux",
-							className: "px-2.5 py-1 rounded text-[11px] font-semibold whitespace-nowrap inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white shadow-2xs cursor-pointer",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Monitor, { className: "w-3 h-3" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: isInstalled ? "Desktop App Active" : "Get Desktop App" })]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-							type: "button",
-							onClick: () => setTheme((prev) => prev === "dark" ? "light" : "dark"),
-							"aria-label": theme === "dark" ? "Switch to Light Theme" : "Switch to Dark Theme",
-							title: theme === "dark" ? "Switch to Light Theme" : "Switch to Dark Theme",
-							className: "p-1.5 rounded bg-[#0D1422] hover:bg-[#162238] border border-[#1E2A3D] text-slate-300 hover:text-white cursor-pointer",
-							children: theme === "dark" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sun, { className: "w-3.5 h-3.5" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Moon, { className: "w-3.5 h-3.5" })
-						})
-					]
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+						className: "px-2.5 py-1 rounded text-[11px] font-semibold whitespace-nowrap inline-flex items-center gap-1.5 bg-[#0284C7] text-white",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "w-3 h-3" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Metadata Generator" })]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => setTheme((prev) => prev === "dark" ? "light" : "dark"),
+						"aria-label": theme === "dark" ? "Switch to Light Theme" : "Switch to Dark Theme",
+						title: theme === "dark" ? "Switch to Light Theme" : "Switch to Dark Theme",
+						className: "p-1.5 rounded bg-[#0D1422] hover:bg-[#162238] border border-[#1E2A3D] text-slate-300 hover:text-white cursor-pointer",
+						children: theme === "dark" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sun, { className: "w-3.5 h-3.5" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Moon, { className: "w-3.5 h-3.5" })
+					})]
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -18667,7 +17577,7 @@ function App() {
 										children: "AI Stock Metadata Generator"
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 										className: "text-[11px] text-slate-400",
-										children: "Generate SEO titles, descriptions, and ordered keywords across 19 stock marketplaces"
+										children: "Generate SEO titles, descriptions, and prioritized Top 10 keywords for Adobe Stock & Zedge"
 									})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 										className: "flex items-center gap-2",
 										children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
@@ -18698,7 +17608,12 @@ function App() {
 													children: "Upload Workspace"
 												}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 													className: "px-2 py-0.5 rounded bg-[#11192A] border border-[#1E2A3D] text-[10px] font-mono text-sky-400",
-													children: [selectedPlatformIds.length, " / 19 Platforms Active"]
+													children: [
+														selectedPlatformIds.length,
+														" / ",
+														profiles.length,
+														" Platforms Active"
+													]
 												})]
 											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 												className: "flex flex-wrap items-center gap-1.5 text-[11px]",
@@ -18732,16 +17647,7 @@ function App() {
 														type: "button",
 														onClick: () => setSelectedPlatformIds(profiles.map((p) => p.id)),
 														className: "px-2 py-1 rounded bg-[#0D1422] hover:bg-[#162238] border border-[#1E2A3D] text-[10px] font-medium text-slate-300 cursor-pointer",
-														children: "All 19"
-													}),
-													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-														type: "button",
-														onClick: () => {
-															setSelectedPlatformIds(["universal"]);
-															setActivePlatformTab("universal");
-														},
-														className: "px-2 py-1 rounded bg-[#0D1422] hover:bg-[#162238] border border-[#1E2A3D] text-[10px] font-medium text-slate-300 cursor-pointer",
-														children: "General / Universal"
+														children: "Both Platforms"
 													})
 												]
 											})]
@@ -18831,13 +17737,6 @@ function App() {
 															onClick: () => fileInputRef.current?.click(),
 															className: "px-3.5 py-1.5 rounded bg-[#0284C7] hover:bg-[#0369A1] text-white text-xs font-semibold inline-flex items-center gap-1.5 shadow-2xs cursor-pointer",
 															children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Upload Images" })]
-														}),
-														/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-															type: "button",
-															"data-testid": "import-desktop-folder-btn",
-															onClick: () => folderInputRef.current?.click(),
-															className: "px-3 py-1.5 rounded bg-[#162032] hover:bg-[#1E2D45] border border-[#26354D] text-amber-300 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer",
-															children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FolderOpen, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Import Folder" })]
 														}),
 														/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 															type: "button",
@@ -19013,24 +17912,6 @@ function App() {
 					]
 				})]
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DesktopStatusBar, {
-				filesCount: jobs.length,
-				completedCount: completedJobsCount,
-				pendingCount: pendingJobsCount,
-				activeModel: generatorSettings.cloudModel,
-				activePlatformName: activeProfile.name,
-				isLight,
-				onOpenDesktopModal: () => setIsDesktopModalOpen(true)
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DesktopAppModal, {
-				isOpen: isDesktopModalOpen,
-				onClose: () => setIsDesktopModalOpen(false),
-				isInstallable,
-				isInstalled,
-				isIOS,
-				onInstallPWA: installPWA,
-				onDownloadDesktopBundle: handleDownloadDesktopBundle
-			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlatformProfileModal, {
 				isOpen: isProfileModalOpen,
 				profiles,
@@ -19041,9 +17922,9 @@ function App() {
 					showToast(`Updated metadata rules for ${updatedProfile.name}.`);
 				},
 				onResetAllProfiles: () => {
-					setProfiles(DEFAULT_PLATFORM_PROFILES);
+					setProfiles(SUPPORTED_TWO_PROFILES);
 					setIsProfileModalOpen(false);
-					showToast("Reset all 19 platform metadata profiles to default rules.");
+					showToast("Reset Adobe Stock and Zedge metadata profiles to default rules.");
 				}
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BulkEditModal, {

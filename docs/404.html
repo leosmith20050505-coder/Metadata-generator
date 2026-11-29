@@ -20,18 +20,17 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <script type="module" crossorigin src="./assets/index-DEglCXgW.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BCGbJEpa.css">
+    <script type="module" crossorigin src="./assets/index-tUYeqo0y.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DmIwubei.css">
   </head>
   <body class="bg-[#06090F] text-slate-100">
     <div id="root"></div>
     <script>
       (function () {
-        var rawEntry = document.querySelector('script[src="/src/main.tsx"]');
-        var isStaticHost =
-          window.location.hostname.indexOf('github.io') !== -1 ||
-          window.location.protocol === 'file:';
-        if (rawEntry && isStaticHost) {
+        var loadedFallback = false;
+        function loadPrebuiltBundle() {
+          if (loadedFallback) return;
+          loadedFallback = true;
           var css = document.createElement('link');
           css.rel = 'stylesheet';
           css.href = './public/github-pages-bundle/app.css';
@@ -41,6 +40,19 @@
           js.type = 'module';
           js.src = './public/github-pages-bundle/app.js';
           document.body.appendChild(js);
+        }
+
+        var rawEntry = document.querySelector('script[src="/src/main.tsx"]');
+        if (rawEntry) {
+          var host = window.location.hostname;
+          var isStaticHost =
+            host.indexOf('github.io') !== -1 ||
+            window.location.protocol === 'file:';
+          if (isStaticHost) {
+            loadPrebuiltBundle();
+          } else {
+            rawEntry.addEventListener('error', loadPrebuiltBundle);
+          }
         }
       })();
     </script>
