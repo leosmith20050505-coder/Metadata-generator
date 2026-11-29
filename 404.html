@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Adobe Stock Metadata Studio — 19-Marketplace AI Metadata Generator &amp; Stock Similarity Checker</title>
+    <meta name="description" content="Generate content-specific SEO titles, distinctive descriptions, and prioritized keywords across 19 stock marketplaces (Adobe Stock, Shutterstock, Freepik, Vecteezy, Zedge) with built-in pre-submission visual similarity checking." />
+    <meta property="og:title" content="Adobe Stock Metadata Studio — 19-Marketplace AI Metadata Generator &amp; Stock Similarity Checker" />
+    <meta property="og:description" content="Generate content-specific SEO titles, distinctive descriptions, and prioritized keywords across 19 stock marketplaces (Adobe Stock, Shutterstock, Freepik, Vecteezy, Zedge) with built-in pre-submission visual similarity checking." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#080D17" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="StockStudio" />
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="./assets/index-tUYeqo0y.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DmIwubei.css">
+  </head>
+  <body class="bg-[#06090F] text-slate-100">
+    <div id="root"></div>
+    <script>
+      (function () {
+        var loadedFallback = false;
+        function loadPrebuiltBundle() {
+          if (loadedFallback) return;
+          loadedFallback = true;
+          var css = document.createElement('link');
+          css.rel = 'stylesheet';
+          css.href = './public/github-pages-bundle/app.css';
+          document.head.appendChild(css);
+
+          var js = document.createElement('script');
+          js.type = 'module';
+          js.src = './public/github-pages-bundle/app.js';
+          document.body.appendChild(js);
+        }
+
+        var rawEntry = document.querySelector('script[src="/src/main.tsx"]');
+        if (rawEntry) {
+          var host = window.location.hostname;
+          var isStaticHost =
+            host.indexOf('github.io') !== -1 ||
+            window.location.protocol === 'file:';
+          if (isStaticHost) {
+            loadPrebuiltBundle();
+          } else {
+            rawEntry.addEventListener('error', loadPrebuiltBundle);
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>
+
