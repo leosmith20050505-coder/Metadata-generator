@@ -3,8 +3,8 @@
   "name": "Adobe Stock Metadata Studio Desktop",
   "short_name": "StockStudio",
   "description": "Desktop AI Stock Metadata Generator for 19 marketplaces with full-image Gemini Vision analysis, Top 10 priority keywords, batch folder import, XMP embedding, and CSV/ZIP export.",
-  "start_url": "/",
-  "scope": "/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "display_override": ["window-controls-overlay", "standalone"],
   "background_color": "#06090F",
@@ -13,25 +13,25 @@
   "categories": ["productivity", "photo", "utilities"],
   "icons": [
     {
-      "src": "/pwa-192x192.png",
+      "src": "./pwa-192x192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/pwa-512x512.png",
+      "src": "./pwa-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/pwa-maskable-512x512.png",
+      "src": "./pwa-maskable-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "/icon.svg",
+      "src": "./icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"

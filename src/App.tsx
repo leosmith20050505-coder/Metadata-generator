@@ -18,6 +18,7 @@ import {
   CheckSquare,
   Monitor,
   FolderOpen,
+  Globe,
 } from 'lucide-react';
 import { SidebarNav } from './components/SidebarNav';
 import { PlatformProfileModal } from './components/PlatformProfileModal';
@@ -723,7 +724,8 @@ export default function App() {
         prev.map((j) => (j.id === jobId ? { ...j, progress: 45 } : j))
       );
 
-      const response = await fetch('/api/metadata/analyze', {
+      const apiBaseUrl = ((import.meta as unknown as { env?: { VITE_API_BASE_URL?: string } }).env?.VITE_API_BASE_URL || '').replace(/\/+$/, '');
+      const response = await fetch(`${apiBaseUrl}/api/metadata/analyze`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -1260,6 +1262,17 @@ export default function App() {
             <Sparkles className="w-3 h-3" />
             <span>Metadata Generator</span>
           </span>
+
+          <button
+            type="button"
+            data-testid="open-github-host-modal-btn"
+            onClick={() => setIsDesktopModalOpen(true)}
+            title="Push project to GitHub & auto-host on GitHub Pages"
+            className="px-2.5 py-1 rounded text-[11px] font-semibold whitespace-nowrap inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-500 text-white shadow-2xs cursor-pointer"
+          >
+            <Globe className="w-3 h-3" />
+            <span>GitHub Host</span>
+          </button>
 
           <button
             type="button"

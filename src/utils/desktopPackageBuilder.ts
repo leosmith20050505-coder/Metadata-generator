@@ -174,3 +174,152 @@ DESKTOP KEYBOARD SHORTCUTS
   ]);
 }
 
+export function buildGitHubPushCommands(
+  githubUsername: string,
+  repoName: string
+): {
+  cleanUsername: string;
+  cleanRepo: string;
+  repoUrl: string;
+  pagesUrl: string;
+  gitCommands: string;
+} {
+  const cleanUsername = (githubUsername || 'your-github-username')
+    .trim()
+    .replace(/[^a-zA-Z0-9-]/g, '');
+  const cleanRepo = (repoName || 'stock-metadata-studio')
+    .trim()
+    .replace(/[^a-zA-Z0-9._-]/g, '');
+
+  const repoUrl = `https://github.com/${cleanUsername}/${cleanRepo}.git`;
+  const pagesUrl = `https://${cleanUsername}.github.io/${cleanRepo}/`;
+
+  const gitCommands = `git init
+git add .
+git commit -m "Deploy Adobe Stock Metadata Studio to GitHub Pages"
+git branch -M main
+git remote add origin ${repoUrl}
+git push -u origin main`;
+
+  return {
+    cleanUsername,
+    cleanRepo,
+    repoUrl,
+    pagesUrl,
+    gitCommands,
+  };
+}
+
+export function buildGitHubPagesDeploymentZipBundle(
+  githubUsername: string,
+  repoName: string,
+  backendApiUrl = ''
+): Uint8Array {
+  const { cleanUsername, cleanRepo, repoUrl, pagesUrl, gitCommands } =
+    buildGitHubPushCommands(githubUsername, repoName);
+
+  const workflowYaml = `name: Deploy Adobe Stock Metadata Studio to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build static site for GitHub Pages
+        env:
+          VITE_API_BASE_URL: \${{ vars.VITE_API_BASE_URL || '${backendApiUrl.trim()}' }}
+        run: npm run build
+
+      - name: Copy index.html to 404.html for SPA fallback
+        run: cp dist/index.html dist/404.html
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: './dist'
+
+  deploy:
+    environment:
+      name: github-pages
+      url: \${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+`;
+
+  const guideMd = `# Host Adobe Stock Metadata Studio on GitHub Pages
+
+## 1. Push This Project to Your GitHub Repository (${repoUrl})
+Create a new repository named \`${cleanRepo}\` on GitHub (https://github.com/new), then run these commands in your project folder:
+
+\`\`\`bash
+${gitCommands}
+\`\`\`
+
+## 2. Enable GitHub Pages (One-Time Setup)
+1. Open your repository on GitHub: \`https://github.com/${cleanUsername}/${cleanRepo}\`
+2. Go to **Settings** -> **Pages** (in the left sidebar).
+3. Under **Build and deployment** -> **Source**, select **GitHub Actions**.
+4. The workflow \`.github/workflows/deploy-github-pages.yml\` will automatically build \`dist/\` and publish your site!
+
+## 3. Your Live GitHub Pages URL
+Once the GitHub Action finishes (~60 seconds), your site will be live at:
+${pagesUrl}
+
+## 4. Connecting Cloud Gemini Vision API on GitHub Pages (Optional)
+- By default, GitHub Pages hosts static frontend files and automatically runs the built-in **Local Browser AI Engine** when no backend server is connected.
+- To use your full-stack **Cloud Gemini Vision Server** from GitHub Pages, go to **Settings -> Secrets and variables -> Actions -> Variables** in your GitHub repository and add a Repository Variable:
+  - Name: \`VITE_API_BASE_URL\`
+  - Value: \`${backendApiUrl.trim() || 'https://your-backend-server.run.app'}\`
+`;
+
+  return buildZipArchive([
+    {
+      name: '.github/workflows/deploy-github-pages.yml',
+      content: workflowYaml,
+    },
+    {
+      name: 'public/.nojekyll',
+      content: '',
+    },
+    {
+      name: 'GITHUB-HOSTING-GUIDE.md',
+      content: guideMd,
+    },
+  ]);
+}
+
+

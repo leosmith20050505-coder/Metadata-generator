@@ -66,6 +66,8 @@ import {
 import {
   DESKTOP_KEYBOARD_SHORTCUTS,
   buildDesktopLauncherZipBundle,
+  buildGitHubPagesDeploymentZipBundle,
+  buildGitHubPushCommands,
 } from './desktopPackageBuilder';
 
 test('ADOBE_STOCK_CATEGORIES contains all 21 official categories', () => {
@@ -1120,6 +1122,17 @@ test('Desktop Application package builder: builds valid ZIP archive with Windows
   assert.ok(zipText.includes('Launch-Stock-Metadata-Desktop.command'));
   assert.ok(zipText.includes('electron/main.cjs'));
   assert.ok(zipText.includes('DESKTOP-README.txt'));
+
+  const ghInfo = buildGitHubPushCommands('leosmith20050505', 'stock-metadata-studio');
+  assert.equal(ghInfo.pagesUrl, 'https://leosmith20050505.github.io/stock-metadata-studio/');
+  assert.ok(ghInfo.gitCommands.includes('git remote add origin https://github.com/leosmith20050505/stock-metadata-studio.git'));
+
+  const ghZip = buildGitHubPagesDeploymentZipBundle('leosmith20050505', 'stock-metadata-studio', 'https://example.run.app');
+  const ghZipText = new TextDecoder().decode(ghZip);
+  assert.ok(ghZipText.includes('.github/workflows/deploy-github-pages.yml'));
+  assert.ok(ghZipText.includes('public/.nojekyll'));
+  assert.ok(ghZipText.includes('GITHUB-HOSTING-GUIDE.md'));
 });
+
 
 

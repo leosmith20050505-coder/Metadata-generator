@@ -10,10 +10,14 @@ import {
   Wifi,
   WifiOff,
   ExternalLink,
+  Globe,
+  Copy,
+  Terminal,
 } from 'lucide-react';
 import {
   DESKTOP_KEYBOARD_SHORTCUTS,
-  buildDesktopLauncherZipBundle,
+  buildGitHubPagesDeploymentZipBundle,
+  buildGitHubPushCommands,
 } from '../utils/desktopPackageBuilder';
 
 interface BeforeInstallPromptEvent extends Event {
@@ -105,6 +109,7 @@ interface DesktopAppModalProps {
   isIOS: boolean;
   onInstallPWA: () => Promise<boolean>;
   onDownloadDesktopBundle: () => void;
+  initialSection?: 'github' | 'desktop';
 }
 
 export const DesktopAppModal: React.FC<DesktopAppModalProps> = ({
@@ -116,15 +121,43 @@ export const DesktopAppModal: React.FC<DesktopAppModalProps> = ({
   onInstallPWA,
   onDownloadDesktopBundle,
 }) => {
+  const [githubUser, setGithubUser] = useState('leosmith20050505');
+  const [githubRepo, setGithubRepo] = useState('stock-metadata-studio');
+  const [copiedGitCmds, setCopiedGitCmds] = useState(false);
+
   if (!isOpen) return null;
 
   const appUrl = typeof window !== 'undefined' ? window.location.origin : 'http://localhost:3000';
+  const ghInfo = buildGitHubPushCommands(githubUser, githubRepo);
+
+  const handleCopyGitCommands = async () => {
+    try {
+      await navigator.clipboard.writeText(ghInfo.gitCommands);
+      setCopiedGitCmds(true);
+      setTimeout(() => setCopiedGitCmds(false), 2500);
+    } catch {
+      // ignore clipboard error
+    }
+  };
+
+  const handleDownloadGitHubKit = () => {
+    const zipBytes = buildGitHubPagesDeploymentZipBundle(githubUser, githubRepo, appUrl);
+    const blob = new Blob([zipBytes as unknown as BlobPart], { type: 'application/zip' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `GitHub-Pages-Deploy-Kit-${ghInfo.cleanRepo}.zip`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  };
 
   return (
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Desktop Application Installer and Shortcuts"
+      aria-label="GitHub Pages Hosting and Desktop Application Setup"
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
     >
       <div className="w-full max-w-2xl rounded-md border border-[#1E2A3D] bg-[#0B101B] text-slate-100 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
@@ -132,20 +165,21 @@ export const DesktopAppModal: React.FC<DesktopAppModalProps> = ({
         <div className="px-4 py-3 border-b border-[#1A2333] bg-[#080D17] flex items-center justify-between">
           <div className="flex items-center gap-2">
             <div className="w-7 h-7 rounded bg-[#0284C7] text-white flex items-center justify-center">
-              <Monitor className="w-4 h-4" />
+              <Globe className="w-4 h-4" />
             </div>
             <div>
               <h2 className="text-sm font-bold tracking-tight">
-                Desktop Application Setup &amp; Shortcuts
+                GitHub Pages Hosting &amp; Desktop App Setup
               </h2>
               <p className="text-[11px] text-slate-400">
-                Run Adobe Stock Metadata Studio as a native Windows, macOS, or Linux desktop app
+                Push to GitHub &amp; auto-host on GitHub Pages, or install as a Desktop App
               </p>
             </div>
           </div>
 
           <button
             type="button"
+            data-testid="close-desktop-app-modal"
             onClick={onClose}
             aria-label="Close Desktop Application Modal"
             className="p-1.5 rounded text-slate-400 hover:text-white hover:bg-[#162238] cursor-pointer"
@@ -156,15 +190,112 @@ export const DesktopAppModal: React.FC<DesktopAppModalProps> = ({
 
         {/* Body */}
         <div className="p-4 overflow-y-auto flex flex-col gap-4 text-xs">
-          {/* Option 1: Native Desktop App Launcher & Electron Bundle */}
+          {/* Section 1: GitHub Push & GitHub Pages Auto-Deploy */}
+          <div className="rounded border border-emerald-800/70 bg-emerald-950/25 p-3.5 flex flex-col gap-3">
+            <div className="flex items-start justify-between gap-2">
+              <div>
+                <span className="px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[10px] font-mono font-bold uppercase">
+                  GitHub Pages Ready (.github/workflows/deploy-github-pages.yml included)
+                </span>
+                <h3 className="text-xs sm:text-sm font-bold text-white mt-1.5">
+                  1. Push to GitHub &amp; Host on GitHub Pages
+                </h3>
+                <p className="text-[11px] text-slate-300 mt-0.5 leading-relaxed">
+                  This project is pre-configured with relative asset paths (<code className="text-emerald-300 font-mono">base: &apos;./&apos;</code>), <code className="text-emerald-300 font-mono">.nojekyll</code>, and an automated <strong>GitHub Actions</strong> workflow that builds and deploys to GitHub Pages on every push to <code className="text-emerald-300 font-mono">main</code>.
+                </p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label
+                  htmlFor="gh-username-input"
+                  className="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1"
+                >
+                  Your GitHub Username
+                </label>
+                <input
+                  id="gh-username-input"
+                  data-testid="gh-username-input"
+                  type="text"
+                  value={githubUser}
+                  onChange={(e) => setGithubUser(e.target.value)}
+                  placeholder="e.g. leosmith2005"
+                  className="w-full px-2.5 py-1.5 rounded bg-[#070B13] border border-[#1E2A3D] text-slate-100 text-xs font-mono focus:outline-none focus:border-emerald-500"
+                />
+              </div>
+              <div>
+                <label
+                  htmlFor="gh-repo-input"
+                  className="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1"
+                >
+                  Repository Name
+                </label>
+                <input
+                  id="gh-repo-input"
+                  data-testid="gh-repo-input"
+                  type="text"
+                  value={githubRepo}
+                  onChange={(e) => setGithubRepo(e.target.value)}
+                  placeholder="e.g. stock-metadata-studio"
+                  className="w-full px-2.5 py-1.5 rounded bg-[#070B13] border border-[#1E2A3D] text-slate-100 text-xs font-mono focus:outline-none focus:border-emerald-500"
+                />
+              </div>
+            </div>
+
+            <div className="rounded border border-[#1E2A3D] bg-[#06090F] p-2.5 flex flex-col gap-1.5">
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] font-mono text-slate-400 flex items-center gap-1.5">
+                  <Terminal className="w-3 h-3 text-emerald-400" />
+                  <span>Terminal Commands to Push Your Site to GitHub:</span>
+                </span>
+                <button
+                  type="button"
+                  data-testid="copy-git-commands-btn"
+                  onClick={handleCopyGitCommands}
+                  className="px-2 py-0.5 rounded bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 text-[10px] font-semibold inline-flex items-center gap-1 cursor-pointer"
+                >
+                  <Copy className="w-3 h-3" />
+                  <span>{copiedGitCmds ? 'Copied Commands!' : 'Copy Git Commands'}</span>
+                </button>
+              </div>
+              <pre
+                data-testid="git-commands-preview"
+                className="text-[11px] font-mono text-emerald-300 overflow-x-auto whitespace-pre leading-relaxed select-all"
+              >
+                {ghInfo.gitCommands}
+              </pre>
+            </div>
+
+            <div className="rounded border border-[#1E2A3D] bg-[#070B13] px-3 py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div className="text-[11px] text-slate-300">
+                <span className="text-slate-400">Your GitHub Pages Live URL: </span>
+                <code className="text-emerald-300 font-mono break-all">{ghInfo.pagesUrl}</code>
+                <div className="text-[10px] text-slate-400 mt-0.5">
+                  In GitHub Repo: Go to <strong>Settings &rarr; Pages &rarr; Source</strong> and select <strong>GitHub Actions</strong>.
+                </div>
+              </div>
+              <button
+                type="button"
+                data-testid="download-github-kit-btn"
+                onClick={handleDownloadGitHubKit}
+                className="px-3 py-1.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Download GitHub Pages Kit (.zip)</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Section 2: Native Desktop App Launcher & Electron Bundle */}
           <div className="rounded border border-sky-800/70 bg-sky-950/30 p-3.5 flex flex-col gap-2.5">
             <div className="flex items-start justify-between gap-2">
               <div>
                 <span className="px-2 py-0.5 rounded bg-sky-500/20 border border-sky-500/40 text-sky-300 text-[10px] font-mono font-bold uppercase">
-                  Recommended for Windows / macOS / Linux
+                  Windows / macOS / Linux Desktop App
                 </span>
                 <h3 className="text-xs sm:text-sm font-bold text-white mt-1.5">
-                  1. Download Desktop App Launcher &amp; Electron Package (.zip)
+                  2. Download Desktop App Launcher &amp; Electron Package (.zip)
                 </h3>
                 <p className="text-[11px] text-slate-300 mt-0.5 leading-relaxed">
                   Includes a one-click Windows Desktop Launcher (
@@ -212,11 +343,11 @@ export const DesktopAppModal: React.FC<DesktopAppModalProps> = ({
             </div>
           </div>
 
-          {/* Option 2: Direct Browser / Standalone Window Install */}
+          {/* Section 3: Direct Browser / Standalone Window Install */}
           <div className="rounded border border-[#1E2A3D] bg-[#070B13] p-3.5 flex flex-col gap-2">
             <h3 className="text-xs font-bold text-slate-200 flex items-center gap-1.5">
               <ExternalLink className="w-3.5 h-3.5 text-sky-400" />
-              <span>2. Install Directly to Start Menu / Desktop Dock (PWA)</span>
+              <span>3. Install Directly to Start Menu / Desktop Dock (PWA)</span>
             </h3>
             {isIOS ? (
               <p className="text-[11px] text-slate-300 leading-relaxed">
@@ -234,7 +365,7 @@ export const DesktopAppModal: React.FC<DesktopAppModalProps> = ({
                 >
                   {appUrl}
                 </a>{' '}
-                in a standalone Chrome or Edge tab and click the{' '}
+                (or your GitHub Pages URL <code className="text-emerald-300 font-mono">{ghInfo.pagesUrl}</code>) in Chrome or Edge and click the{' '}
                 <strong>Install Adobe Stock Metadata Studio Desktop</strong> icon in the address bar
                 to pin it directly to your Windows Taskbar, Start Menu, or macOS Applications Dock.
               </p>
@@ -278,7 +409,7 @@ export const DesktopAppModal: React.FC<DesktopAppModalProps> = ({
         <div className="px-4 py-2.5 border-t border-[#1A2333] bg-[#080D17] flex items-center justify-between text-[11px]">
           <span className="text-slate-400 flex items-center gap-1.5">
             <FolderOpen className="w-3.5 h-3.5 text-sky-400" />
-            <span>Supports native desktop folder batch import &amp; offline caching</span>
+            <span>Supports GitHub Pages static hosting, desktop folder batch import &amp; offline caching</span>
           </span>
           <button
             type="button"

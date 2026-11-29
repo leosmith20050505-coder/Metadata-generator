@@ -165,6 +165,18 @@ async function startServer() {
   // Increase payload limit to support base64-encoded high-res images up to 25MB
   app.use(express.json({ limit: '35mb' }));
 
+  // Enable CORS on /api/* so static frontends hosted on GitHub Pages can connect to this server
+  app.use('/api', (req: Request, res: Response, next) => {
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+    if (req.method === 'OPTIONS') {
+      res.status(204).end();
+      return;
+    }
+    next();
+  });
+
   // Allow /chrome-extension/relay.html to be embedded inside the AI Studio preview iframe (*.scf.usercontent.goog)
   // so that v1.0.0 unpacked extensions (matching https://*.run.app/*) can connect seamlessly.
   app.use(

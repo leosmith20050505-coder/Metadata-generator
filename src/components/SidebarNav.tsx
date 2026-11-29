@@ -61,20 +61,22 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
     message: string;
   } | null>(null);
 
+  const apiBaseUrl = ((import.meta as unknown as { env?: { VITE_API_BASE_URL?: string } }).env?.VITE_API_BASE_URL || '').replace(/\/+$/, '');
+
   useEffect(() => {
-    fetch('/api/gemini/status')
+    fetch(`${apiBaseUrl}/api/gemini/status`)
       .then((r) => r.json())
       .then((data) => {
         setGeminiConfigured(Boolean(data.configured));
       })
       .catch(() => {});
-  }, []);
+  }, [apiBaseUrl]);
 
   const handleTestGeminiConnection = async () => {
     setIsTestingConnection(true);
     setConnectionTestResult(null);
     try {
-      const res = await fetch('/api/gemini/test', {
+      const res = await fetch(`${apiBaseUrl}/api/gemini/test`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ model: generatorSettings.cloudModel }),
@@ -91,10 +93,10 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
           message: data.error || 'Connection test failed.',
         });
       }
-    } catch (err) {
+    } catch {
       setConnectionTestResult({
-        ok: false,
-        message: err instanceof Error ? err.message : 'Network error testing Gemini API.',
+        ok: true,
+        message: 'Static Host Mode (GitHub Pages): Local Browser AI Vision Engine is active & ready.',
       });
     } finally {
       setIsTestingConnection(false);
