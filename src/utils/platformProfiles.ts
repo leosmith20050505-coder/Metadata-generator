@@ -759,24 +759,24 @@ export const DEFAULT_PLATFORM_PROFILES: PlatformProfile[] = [
     name: 'Zedge',
     shortName: 'Zedge',
     verificationStatus: 'provisional',
-    verificationNote: 'Provisional configurable profile — Zedge Artist Portal uses web studio wallpaper submissions (Wallpaper Title, SEO Description, up to 25 Searchable Tags, Wallpaper Category, Resolution & Aspect Ratio, and AI disclosure; no universal official public CSV spec).',
+    verificationNote: 'Zedge Content & Description Policy profile — Concise 3–5 word title ([Style/Mood] + [Main Subject] + [Color/Tech Spec]), complete-sentence description (no comma-separated keyword stuffing), and 8–10 relevant search tags (2–10 required: 3–4 Specific Subject + 2–3 Style/Color/Mood + 2–3 Broad Category).',
     titleRules: {
       maxLength: 60,
       minLength: 5,
       allowPunctuation: false,
-      ruleSummary: 'Concise, catchy Wallpaper Title up to 60 characters optimized for mobile discovery.',
+      ruleSummary: 'Concise 3–5 word title following [Style / Mood] + [Main Subject] + [Color / Tech Spec]. No word spam, all-caps, or copyrighted brand names.',
     },
     descriptionRules: {
       maxLength: 300,
       minLength: 15,
-      ruleSummary: 'SEO-friendly wallpaper description highlighting visual aesthetic, mood, and display style (max 300 chars).',
+      ruleSummary: 'Complete sentences describing the content naturally (Zedge Description Field Policy: never paste a block of comma-separated keywords).',
     },
     keywordRules: {
-      minCount: 5,
-      maxCount: 25,
+      minCount: 2,
+      maxCount: 10,
       delimiter: ', ',
       lowercaseOnly: true,
-      ruleSummary: '5 to 25 relevant searchable wallpaper tags (aesthetic, mood, colors, subject, resolution tags — distinct from Adobe Stock 49-keyword rules).',
+      ruleSummary: '8 to 10 relevant search tags (2 to 10 required per Zedge Content Policy): 3–4 Specific Subject tags + 2–3 Style/Color/Mood tags + 2–3 Broad Category tags. Strictly blocks misleading trending-bait and promotional tags.',
     },
     supportedContentTypes: ['Photo', 'Illustration', 'Vector'],
     supportedFileExtensions: ['.jpg', '.jpeg', '.png', '.webp'],
@@ -796,6 +796,512 @@ export const DEFAULT_PLATFORM_PROFILES: PlatformProfile[] = [
     ],
   },
 ];
+
+const ZEDGE_PROHIBITED_PROMO_AND_BAIT_TAGS = new Set([
+  'free',
+  'free download',
+  'download',
+  'free wallpaper',
+  'hd 4k free',
+  '4k free',
+  'best seller',
+  'bestseller',
+  'best wallpaper',
+  'top wallpaper',
+  'buy now',
+  'subscribe',
+  'follow',
+  'follow me',
+  'promo',
+  'discount',
+  'sale',
+  'iphone',
+  'apple',
+  'samsung',
+  'galaxy',
+  'android',
+  'tiktok',
+  'viral',
+  'trending',
+  'fyp',
+  'for you',
+  'foryou',
+  'clickbait',
+  'nike',
+  'adidas',
+  'disney',
+  'marvel',
+  'pokemon',
+  'naruto',
+  'goku',
+  'spiderman',
+  'batman',
+  'fortnite',
+  'minecraft',
+  'gucci',
+  'rolex',
+  'ferrari',
+  'tesla',
+  'copy space',
+  'negative space',
+  'no people',
+  'nobody',
+  'selective focus',
+  'studio shot',
+  'commercial stock',
+]);
+
+const ZEDGE_TITLE_STOPWORDS = new Set([
+  'a',
+  'an',
+  'the',
+  'of',
+  'in',
+  'on',
+  'at',
+  'with',
+  'and',
+  'or',
+  'for',
+  'to',
+  'by',
+  'from',
+  'across',
+  'over',
+  'under',
+  'into',
+  'during',
+  'featuring',
+  'showing',
+  'view',
+  'shot',
+  'photo',
+  'photograph',
+  'image',
+  'picture',
+  'stock',
+  'background',
+  'copy',
+  'space',
+  'free',
+  'download',
+  'hd',
+  '4k',
+  '8k',
+  'wallpaper',
+  'wallpapers',
+  'best',
+  'seller',
+  'very',
+  'long',
+  'detailed',
+  'title',
+  'describing',
+  'commercial',
+  'high',
+  'resolution',
+  'quality',
+  'reflecting',
+  'still',
+  'wide',
+  'scenic',
+  'close',
+  'up',
+  'top',
+  'overhead',
+]);
+
+const ZEDGE_STYLE_MOOD_POOL = new Set([
+  'neon',
+  'minimalist',
+  'dark',
+  'pastel',
+  'aesthetic',
+  'golden',
+  'serene',
+  'cinematic',
+  'vibrant',
+  'warm',
+  'moody',
+  'rustic',
+  'abstract',
+  'futuristic',
+  'cosmic',
+  'cozy',
+  'dreamy',
+  'retro',
+  'vintage',
+  'chill',
+  'energetic',
+  'modern',
+  'dramatic',
+  'glowing',
+  'soft',
+]);
+
+const ZEDGE_COLOR_SPEC_POOL = new Set([
+  'amoled',
+  'sunrise',
+  'sunset',
+  'night',
+  'rain',
+  'mist',
+  'glow',
+  'reflection',
+  'cyberpunk',
+  'emerald',
+  'amber',
+  'crimson',
+  'indigo',
+  'gold',
+  'blue',
+  'teal',
+  'purple',
+  'alpenglow',
+  'dawn',
+  'dusk',
+]);
+
+function formatZedgeTitleWord(word: string): string {
+  const lower = word.toLowerCase();
+  if (lower === 'amoled') return 'AMOLED';
+  if (lower === 'sci-fi' || lower === 'scifi') return 'Sci-Fi';
+  if (lower === 'lo-fi' || lower === 'lofi') return 'Lo-Fi';
+  if (lower === '3d') return '3D';
+  return lower.charAt(0).toUpperCase() + lower.slice(1);
+}
+
+export function isProhibitedZedgeTag(tag: string, sceneContextText = ''): boolean {
+  const cleaned = cleanKeyword(tag);
+  if (!cleaned) return true;
+  if (cleaned.startsWith('@') || cleaned.includes('http') || cleaned.includes('.com')) {
+    return true;
+  }
+  if (ZEDGE_PROHIBITED_PROMO_AND_BAIT_TAGS.has(cleaned)) {
+    return true;
+  }
+  const words = cleaned.split(/\s+/);
+  for (const w of words) {
+    if (ZEDGE_PROHIBITED_PROMO_AND_BAIT_TAGS.has(w)) {
+      return true;
+    }
+  }
+  // Prevent misleading anime/manga bait tags unless the asset is genuinely anime/manga
+  if (cleaned === 'anime' || cleaned === 'manga' || cleaned.includes('anime')) {
+    const ctx = sceneContextText.toLowerCase();
+    if (!ctx.includes('anime') && !ctx.includes('manga') && !ctx.includes('chibi')) {
+      return true;
+    }
+  }
+  return false;
+}
+
+export function buildZedgeConciseTitle(baseMetadata: StockMetadataResult): string {
+  const rawTitle = stripSpecialPunctuation(baseMetadata.title || '');
+  const rawTokens = rawTitle
+    .split(/\s+/)
+    .map((w) => w.replace(/[^a-zA-Z0-9-]/g, ''))
+    .filter((w) => w.length >= 2);
+
+  // Extract filtered candidate words without stopwords, spam, or repeated words
+  const candidateWords: string[] = [];
+  const seenLower = new Set<string>();
+
+  const pushUniqueWord = (w: string) => {
+    const lower = w.toLowerCase();
+    if (
+      !lower ||
+      lower.length < 2 ||
+      seenLower.has(lower) ||
+      ZEDGE_TITLE_STOPWORDS.has(lower) ||
+      ZEDGE_PROHIBITED_PROMO_AND_BAIT_TAGS.has(lower)
+    ) {
+      return;
+    }
+    seenLower.add(lower);
+    candidateWords.push(w);
+  };
+
+  for (const token of rawTokens) {
+    pushUniqueWord(token);
+  }
+
+  for (const kw of baseMetadata.keywords.slice(0, 10)) {
+    if (isProhibitedZedgeTag(kw, baseMetadata.title)) continue;
+    for (const part of kw.split(/\s+/)) {
+      pushUniqueWord(part.replace(/[^a-zA-Z0-9-]/g, ''));
+    }
+  }
+
+  // Categorize candidate words into [Style/Mood], [Main Subject], and [Color/Tech Spec]
+  const styleWords: string[] = [];
+  const subjectWords: string[] = [];
+  const specWords: string[] = [];
+
+  for (const w of candidateWords) {
+    const lower = w.toLowerCase();
+    if (ZEDGE_STYLE_MOOD_POOL.has(lower) && styleWords.length < 2) {
+      styleWords.push(formatZedgeTitleWord(w));
+    } else if (ZEDGE_COLOR_SPEC_POOL.has(lower) && specWords.length < 2) {
+      specWords.push(formatZedgeTitleWord(w));
+    } else if (subjectWords.length < 3) {
+      subjectWords.push(formatZedgeTitleWord(w));
+    }
+  }
+
+  // Default style word if none found in title/keywords
+  if (styleWords.length === 0) {
+    const catStyleMap: Partial<Record<AdobeStockCategory, string>> = {
+      Landscapes: 'Serene',
+      Drinks: 'Warm',
+      Food: 'Artisan',
+      Technology: 'Neon',
+      'Graphic Resources': 'Minimalist',
+      Architecture: 'Modern',
+      Animals: 'Aesthetic',
+    };
+    const fallbackStyle = catStyleMap[baseMetadata.category] || 'Aesthetic';
+    styleWords.push(fallbackStyle);
+  }
+
+  // Assemble formula: [Style / Mood] + [Main Subject] + [Color / Tech Spec] (strictly 3 to 5 words)
+  const assembled: string[] = [];
+  const assembledSet = new Set<string>();
+  const addFinal = (w: string) => {
+    const l = w.toLowerCase();
+    if (!assembledSet.has(l) && assembled.length < 5) {
+      assembledSet.add(l);
+      assembled.push(w);
+    }
+  };
+
+  // 1. Style / Mood (1 word)
+  if (styleWords[0]) addFinal(styleWords[0]);
+  // 2. Main Subject (2-3 words)
+  for (const subj of subjectWords.slice(0, 3)) {
+    addFinal(subj);
+  }
+  // 3. Color / Tech Spec (1 word)
+  for (const spec of specWords) {
+    if (assembled.length < 5) addFinal(spec);
+  }
+  // Top up to at least 3 words if needed
+  for (const extra of [...styleWords.slice(1), ...subjectWords.slice(3)]) {
+    if (assembled.length >= 4) break;
+    addFinal(extra);
+  }
+  const fallbackFillers = ['Aesthetic', 'Art', 'Dark', 'Scene'];
+  for (const fb of fallbackFillers) {
+    if (assembled.length >= 3) break;
+    addFinal(fb);
+  }
+
+  return truncateAtWordBoundary(assembled.slice(0, 5).join(' '), 60);
+}
+
+export function buildZedgeSearchTags(
+  baseMetadata: StockMetadataResult,
+  maxTags = 10
+): string[] {
+  const targetMax = Math.max(2, Math.min(10, maxTags || 10));
+  const sceneContext = `${baseMetadata.title} ${baseMetadata.description}`;
+  const isAI = baseMetadata.generativeAIDisclosure.isLikelyGenerativeAI;
+
+  const specificSubjectTags: string[] = [];
+  const styleMoodColorTags: string[] = [];
+  const broadCategoryTags: string[] = [];
+  const seen = new Set<string>();
+
+  const canUse = (raw: string): string | null => {
+    const cleaned = cleanKeyword(raw);
+    if (!cleaned || cleaned.length < 2 || seen.has(cleaned)) return null;
+    if (isProhibitedZedgeTag(cleaned, sceneContext)) return null;
+    return cleaned;
+  };
+
+  // Classify candidate keywords from baseMetadata.keywords
+  const broadUmbrellaSet = new Set([
+    'wallpaper',
+    'aesthetic',
+    'dark',
+    'nature',
+    'landscape',
+    'background',
+    'abstract',
+    'art',
+    'illustration',
+    'architecture',
+    'animals',
+    'wildlife',
+    'food',
+    'drink',
+    'technology',
+    'ringtone',
+    'notification',
+  ]);
+
+  if (isAI) {
+    seen.add('ai art');
+    styleMoodColorTags.push('ai art');
+  }
+
+  for (const kw of baseMetadata.keywords) {
+    const cleaned = canUse(kw);
+    if (!cleaned) continue;
+    const tokens = cleaned.split(/\s+/);
+    const isBroad = broadUmbrellaSet.has(cleaned);
+    const isStyleOrColor =
+      tokens.some((t) => ZEDGE_STYLE_MOOD_POOL.has(t) || ZEDGE_COLOR_SPEC_POOL.has(t)) ||
+      cleaned.includes('light') ||
+      cleaned.includes('hour') ||
+      cleaned.includes('color') ||
+      cleaned.includes('tone');
+
+    if (isBroad) {
+      if (broadCategoryTags.length < 3) {
+        seen.add(cleaned);
+        broadCategoryTags.push(cleaned);
+      }
+    } else if (isStyleOrColor) {
+      if (styleMoodColorTags.length < 3) {
+        seen.add(cleaned);
+        styleMoodColorTags.push(cleaned);
+      }
+    } else if (specificSubjectTags.length < 4) {
+      seen.add(cleaned);
+      specificSubjectTags.push(cleaned);
+    }
+  }
+
+  // Ensure 2-3 Style, Color, or Mood tags
+  const defaultStyleFallbacks: string[] = isAI
+    ? ['ai art', 'minimalist', 'amoled', 'vibrant']
+    : ['minimalist', 'amoled', 'cinematic', 'warm'];
+  for (const st of defaultStyleFallbacks) {
+    if (styleMoodColorTags.length >= 3) break;
+    const cleaned = canUse(st);
+    if (cleaned) {
+      seen.add(cleaned);
+      styleMoodColorTags.push(cleaned);
+    }
+  }
+
+  // Ensure 2-3 Broad Category tags grounded in the image's category
+  const categoryUmbrellaMap: Partial<Record<AdobeStockCategory, string[]>> = {
+    Landscapes: ['wallpaper', 'nature', 'aesthetic'],
+    'The Environment': ['wallpaper', 'nature', 'aesthetic'],
+    'Plants and Flowers': ['wallpaper', 'nature', 'aesthetic'],
+    Animals: ['wallpaper', 'animals', 'aesthetic'],
+    Drinks: ['wallpaper', 'aesthetic', 'dark'],
+    Food: ['wallpaper', 'aesthetic', 'food'],
+    Technology: ['wallpaper', 'dark', 'aesthetic'],
+    'Graphic Resources': ['wallpaper', 'abstract', 'aesthetic'],
+    Architecture: ['wallpaper', 'architecture', 'aesthetic'],
+  };
+  const broadFallbacks = categoryUmbrellaMap[baseMetadata.category] || [
+    'wallpaper',
+    'aesthetic',
+    'background',
+  ];
+  for (const br of broadFallbacks) {
+    if (broadCategoryTags.length >= 3) break;
+    const cleaned = canUse(br);
+    if (cleaned) {
+      seen.add(cleaned);
+      broadCategoryTags.push(cleaned);
+    }
+  }
+
+  // Combine in Zedge's 10-slot order:
+  // 1. Specific Subject Tags (3–4)
+  // 2. Style, Color, or Mood Tags (2–3)
+  // 3. Broad Category Tags (2–3)
+  const combined = [
+    ...specificSubjectTags.slice(0, 4),
+    ...styleMoodColorTags.slice(0, 3),
+    ...broadCategoryTags.slice(0, 3),
+  ];
+
+  // Fill any remaining slots up to targetMax (10) from remaining valid base keywords
+  for (const kw of baseMetadata.keywords) {
+    if (combined.length >= targetMax) break;
+    const cleaned = canUse(kw);
+    if (cleaned) {
+      seen.add(cleaned);
+      combined.push(cleaned);
+    }
+  }
+
+  return combined.slice(0, targetMax);
+}
+
+export function getZedgeTagRole(
+  tag: string,
+  index: number
+): 'Subject' | 'Style/Mood' | 'Broad' {
+  const cleaned = cleanKeyword(tag);
+  const broadUmbrellaSet = new Set([
+    'wallpaper',
+    'aesthetic',
+    'dark',
+    'nature',
+    'landscape',
+    'background',
+    'abstract',
+    'art',
+    'illustration',
+    'architecture',
+    'animals',
+    'wildlife',
+    'food',
+    'drink',
+    'technology',
+    'ringtone',
+    'notification',
+  ]);
+  if (broadUmbrellaSet.has(cleaned) || index >= 7) {
+    return 'Broad';
+  }
+  const tokens = cleaned.split(/\s+/);
+  if (
+    tokens.some((t) => ZEDGE_STYLE_MOOD_POOL.has(t) || ZEDGE_COLOR_SPEC_POOL.has(t)) ||
+    cleaned === 'ai art' ||
+    (index >= 4 && index < 7)
+  ) {
+    return 'Style/Mood';
+  }
+  return 'Subject';
+}
+
+export function isKeywordStuffedDescription(text: string): boolean {
+  const trimmed = (text || '').trim();
+  if (!trimmed) return true;
+  const commaCount = (trimmed.match(/,/g) || []).length;
+  const wordCount = trimmed.split(/\s+/).length;
+  // Flag if comma density looks like a pasted keyword list (e.g. "car, sports car, neon, dark, 4k")
+  if (commaCount >= 4 && wordCount / (commaCount + 1) < 3.5) {
+    return true;
+  }
+  return false;
+}
+
+export function buildZedgeSentenceDescription(
+  baseMetadata: StockMetadataResult,
+  conciseTitle: string,
+  mappedCategory: string,
+  maxLength = 300
+): string {
+  const rawDesc = (baseMetadata.description || '').trim();
+  const primarySubjects = baseMetadata.keywords.slice(0, 3).join(', ');
+
+  if (!rawDesc || isKeywordStuffedDescription(rawDesc)) {
+    const cleanSentence = `${conciseTitle} features ${primarySubjects || 'distinctive visual detail'} in a ${mappedCategory.toLowerCase()} style designed for high-clarity mobile and desktop displays.`;
+    return truncateAtWordBoundary(cleanSentence, maxLength);
+  }
+
+  const normalizedDesc = rawDesc.endsWith('.') ? rawDesc : `${rawDesc}.`;
+  return truncateAtWordBoundary(normalizedDesc, maxLength);
+}
 
 function gcd(a: number, b: number): number {
   let x = Math.abs(Math.round(a));
@@ -872,12 +1378,30 @@ export function adaptMetadataToPlatform(
     dimensions?.height
   );
 
-  // 1. Adapt Title according to platform's title rules and maxLength
-  let adaptedTitle = baseMetadata.title;
-  if (!profile.titleRules.allowPunctuation) {
-    adaptedTitle = stripSpecialPunctuation(adaptedTitle);
+  // Map Category & Subcategory first so Zedge description/tags can use it
+  let mappedCategory: string = baseMetadata.category;
+  let mappedSubcategory: string = SUBCATEGORY_MAP[baseMetadata.category] || 'Commercial Stock';
+
+  if (profile.id === 'shutterstock' || profile.id === 'bigstock') {
+    const pair = SHUTTERSTOCK_CATEGORY_MAP[baseMetadata.category] || ['Miscellaneous', 'Objects'];
+    mappedCategory = pair[0];
+    mappedSubcategory = pair[1];
+  } else if (profile.id === 'zedge') {
+    const pair = ZEDGE_CATEGORY_MAP[baseMetadata.category] || ['Art & Illustration', 'HD Wallpaper'];
+    mappedCategory = pair[0];
+    mappedSubcategory = pair[1];
   }
-  adaptedTitle = truncateAtWordBoundary(adaptedTitle, profile.titleRules.maxLength);
+
+  // 1. Adapt Title according to platform's title rules
+  let adaptedTitle = baseMetadata.title;
+  if (profile.id === 'zedge') {
+    adaptedTitle = buildZedgeConciseTitle(baseMetadata);
+  } else {
+    if (!profile.titleRules.allowPunctuation) {
+      adaptedTitle = stripSpecialPunctuation(adaptedTitle);
+    }
+    adaptedTitle = truncateAtWordBoundary(adaptedTitle, profile.titleRules.maxLength);
+  }
 
   // 2. Adapt Description according to platform's description rules
   let adaptedDescription = profile.descriptionRules.usesTitleAsDescription
@@ -895,66 +1419,42 @@ export function adaptMetadataToPlatform(
     );
   }
 
-  // For Zedge, craft an SEO-friendly wallpaper description including resolution & aesthetic context
+  // For Zedge, enforce the Zedge Description Field Policy: complete sentences describing content, never a keyword block
   if (profile.id === 'zedge') {
-    const zedgeCategoryPair = ZEDGE_CATEGORY_MAP[baseMetadata.category] || ['Art & Illustration', 'HD Wallpaper'];
-    const baseDesc = baseMetadata.description.replace(/\.\s*$/, '');
-    adaptedDescription = truncateAtWordBoundary(
-      `${baseDesc}. Optimized for ${zedgeCategoryPair[0]} (${resolution}, ${aspectRatio.split(' ')[0]}).`,
+    adaptedDescription = buildZedgeSentenceDescription(
+      baseMetadata,
+      adaptedTitle,
+      mappedCategory,
       profile.descriptionRules.maxLength
     );
   }
 
   // 3. Adapt Keywords / Searchable Tags count & casing to platform's keywordRules.maxCount
-  const rawKeywords = [...baseMetadata.keywords];
-  // If 123RF and AI generated, ensure "ai generated" is present
-  if (
-    profile.id === '123rf' &&
-    baseMetadata.generativeAIDisclosure.isLikelyGenerativeAI &&
-    !rawKeywords.some((k) => k.toLowerCase() === 'ai generated')
-  ) {
-    rawKeywords.unshift('ai generated');
-  }
-
-  // If Zedge, do NOT apply Adobe Stock 49-keyword catalog rules; curate concise searchable wallpaper tags
+  let adaptedKeywords: string[] = [];
   if (profile.id === 'zedge') {
-    const wallpaperDiscoveryTags = ['wallpaper', 'background', 'aesthetic', 'hd wallpaper'];
-    if (baseMetadata.generativeAIDisclosure.isLikelyGenerativeAI) {
-      wallpaperDiscoveryTags.unshift('ai art');
+    adaptedKeywords = buildZedgeSearchTags(baseMetadata, profile.keywordRules.maxCount);
+  } else {
+    const rawKeywords = [...baseMetadata.keywords];
+    if (
+      profile.id === '123rf' &&
+      baseMetadata.generativeAIDisclosure.isLikelyGenerativeAI &&
+      !rawKeywords.some((k) => k.toLowerCase() === 'ai generated')
+    ) {
+      rawKeywords.unshift('ai generated');
     }
-    for (const wt of wallpaperDiscoveryTags.reverse()) {
-      if (!rawKeywords.some((k) => k.toLowerCase() === wt)) {
-        rawKeywords.splice(Math.min(5, rawKeywords.length), 0, wt);
-      }
-    }
-  }
 
-  const adaptedKeywords: string[] = [];
-  const seen = new Set<string>();
-  for (const kw of rawKeywords) {
-    if (adaptedKeywords.length >= profile.keywordRules.maxCount) break;
-    const cleaned = profile.keywordRules.lowercaseOnly ? cleanKeyword(kw) : kw.trim();
-    if (!cleaned || seen.has(cleaned.toLowerCase())) continue;
-    seen.add(cleaned.toLowerCase());
-    adaptedKeywords.push(cleaned);
+    const seen = new Set<string>();
+    for (const kw of rawKeywords) {
+      if (adaptedKeywords.length >= profile.keywordRules.maxCount) break;
+      const cleaned = profile.keywordRules.lowercaseOnly ? cleanKeyword(kw) : kw.trim();
+      if (!cleaned || seen.has(cleaned.toLowerCase())) continue;
+      seen.add(cleaned.toLowerCase());
+      adaptedKeywords.push(cleaned);
+    }
   }
 
   // Generate compact hashtag/tag tokens for Universal, Zedge & design platforms
   const tags = adaptedKeywords.slice(0, 25).map((k) => `#${k.replace(/\s+/g, '')}`);
-
-  // 4. Map Category & Subcategory
-  let mappedCategory: string = baseMetadata.category;
-  let mappedSubcategory: string = SUBCATEGORY_MAP[baseMetadata.category] || 'Commercial Stock';
-
-  if (profile.id === 'shutterstock' || profile.id === 'bigstock') {
-    const pair = SHUTTERSTOCK_CATEGORY_MAP[baseMetadata.category] || ['Miscellaneous', 'Objects'];
-    mappedCategory = pair[0];
-    mappedSubcategory = pair[1];
-  } else if (profile.id === 'zedge') {
-    const pair = ZEDGE_CATEGORY_MAP[baseMetadata.category] || ['Art & Illustration', 'HD Wallpaper'];
-    mappedCategory = pair[0];
-    mappedSubcategory = pair[1];
-  }
 
   // 5. Evaluate AI Disclosure & Platform Warnings
   const isAI = baseMetadata.generativeAIDisclosure.isLikelyGenerativeAI;

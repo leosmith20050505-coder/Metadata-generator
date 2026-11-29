@@ -31,6 +31,9 @@ import {
   PlatformId,
   PlatformProfile,
   ZEDGE_WALLPAPER_CATEGORIES,
+  getZedgeTagRole,
+  isKeywordStuffedDescription,
+  isProhibitedZedgeTag,
 } from '../utils/platformProfiles';
 import { BatchImageJob } from './BatchQueuePanel';
 
@@ -78,6 +81,15 @@ export const ImageResultCard: React.FC<ImageResultCardProps> = ({
   const displayDescription = adaptedMetadata?.description ?? meta?.description ?? '';
   const displayKeywords = adaptedMetadata?.keywords ?? meta?.keywords ?? [];
   const maxKw = activeProfile.keywordRules.maxCount;
+  const isZedgeMode = activeProfile.id === 'zedge';
+  const titleWordsCount = displayTitle.trim()
+    ? displayTitle.trim().split(/\s+/).length
+    : 0;
+  const isZedgeTitleOptimal = titleWordsCount >= 3 && titleWordsCount <= 5;
+  const isZedgeDescStuffed =
+    isZedgeMode &&
+    displayDescription.trim().length > 0 &&
+    isKeywordStuffedDescription(displayDescription);
 
   const copyText = async (
     text: string,
@@ -152,8 +164,15 @@ export const ImageResultCard: React.FC<ImageResultCardProps> = ({
       .map((s) => s.trim())
       .filter(Boolean);
 
+    const sceneContext = `${displayTitle} ${displayDescription}`;
     let current = [...displayKeywords];
     for (const part of parts) {
+      if (isZedgeMode && isProhibitedZedgeTag(part, sceneContext)) {
+        setKeywordError(
+          `Blocked by Zedge Content Policy: "${part}" is a prohibited promotional, brand, or misleading trending-bait tag.`
+        );
+        return;
+      }
       const res = addKeywordToList(current, part, maxKw);
       if (res.error && parts.length === 1) {
         setKeywordError(res.error);
@@ -180,7 +199,12 @@ export const ImageResultCard: React.FC<ImageResultCardProps> = ({
       setRawKeywordText(displayKeywords.join(', '));
       setIsRawKeywordEdit(true);
     } else {
-      const parsed = deduplicateKeywordsList(rawKeywordText.split(',')).slice(0, maxKw);
+      const sceneContext = `${displayTitle} ${displayDescription}`;
+      const rawList = deduplicateKeywordsList(rawKeywordText.split(','));
+      const filteredList = isZedgeMode
+        ? rawList.filter((t) => !isProhibitedZedgeTag(t, sceneContext))
+        : rawList;
+      const parsed = filteredList.slice(0, maxKw);
       handleKeywordsUpdate(parsed);
       setIsRawKeywordEdit(false);
     }
@@ -305,10 +329,23 @@ export const ImageResultCard: React.FC<ImageResultCardProps> = ({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <label
                 htmlFor={`card-title-${job.id}`}
-                className="text-[11px] font-semibold text-slate-400 flex items-center gap-1.5"
+                className="text-[11px] font-semibold text-slate-400 flex flex-wrap items-center gap-1.5"
               >
                 <span className="font-mono text-slate-500">T</span>
                 <span>Title ({activeProfile.shortName})</span>
+                {isZedgeMode && (
+                  <span
+                    className={`px-1.5 py-0.2 rounded border text-[10px] font-mono font-semibold ${
+                      titleWordsCount === 0
+                        ? 'bg-slate-900 border-slate-700 text-slate-400'
+                        : isZedgeTitleOptimal
+                        ? 'bg-emerald-950/70 border-emerald-700/60 text-emerald-300'
+                        : 'bg-amber-950/70 border-amber-700/60 text-amber-300'
+                    }`}
+                  >
+                    {titleWordsCount} words (3–5 target · [Style/Mood] + [Main Subject] + [Color/Spec])
+                  </span>
+                )}
               </label>
 
               <div className="flex items-center gap-2">
@@ -350,7 +387,11 @@ export const ImageResultCard: React.FC<ImageResultCardProps> = ({
               type="text"
               value={displayTitle}
               onChange={(e) => handleTitleChange(e.target.value)}
-              placeholder="Click Generate Metadata to analyze image and create an SEO title..."
+              placeholder={
+                isZedgeMode
+                  ? 'Concise 3–5 word Zedge title (e.g., Minimalist Dark AMOLED Mountains)...'
+                  : 'Click Generate Metadata to analyze image and create an SEO title...'
+              }
               className={`w-full rounded border px-3 py-1.5 text-xs font-semibold focus:outline-none ${inputBg}`}
             />
           </div>
@@ -360,10 +401,15 @@ export const ImageResultCard: React.FC<ImageResultCardProps> = ({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <label
                 htmlFor={`card-desc-${job.id}`}
-                className="text-[11px] font-semibold text-slate-400 flex items-center gap-1.5"
+                className="text-[11px] font-semibold text-slate-400 flex flex-wrap items-center gap-1.5"
               >
                 <span className="font-mono text-slate-500">≡</span>
                 <span>Description</span>
+                {isZedgeMode && (
+                  <span className="px-1.5 py-0.2 rounded bg-sky-950/70 border border-sky-800/60 text-sky-300 text-[10px] font-medium">
+                    Zedge Policy: Complete Sentences (No Keyword Blocks)
+                  </span>
+                )}
               </label>
 
               <div className="flex items-center gap-2">
@@ -395,25 +441,42 @@ export const ImageResultCard: React.FC<ImageResultCardProps> = ({
               type="text"
               value={displayDescription}
               onChange={(e) => handleDescriptionChange(e.target.value)}
-              placeholder="Concise factual description..."
+              placeholder={
+                isZedgeMode
+                  ? 'Write complete sentences describing the item (never paste comma-separated keywords)...'
+                  : 'Concise factual description...'
+              }
               className={`w-full rounded border px-3 py-1.5 text-xs focus:outline-none ${inputBg}`}
             />
+            {isZedgeDescStuffed && (
+              <div className="text-[11px] text-amber-400">
+                Zedge Description Field Policy: Descriptions must be written in complete sentences—avoid comma-separated keyword lists.
+              </div>
+            )}
           </div>
 
           {/* 3. KEYWORDS SECTION WITH TOP 10 PRIORITY (#1-#10 MOST IMPORTANT) + PILL TAGS */}
           <div className="flex flex-col gap-2 pt-0.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-[11px] font-semibold text-amber-400">Keywords</span>
+                <span className="text-[11px] font-semibold text-amber-400">
+                  {isZedgeMode ? 'Zedge Search Tags' : 'Keywords'}
+                </span>
                 <span className="px-1.5 py-0.2 rounded bg-amber-500/20 border border-amber-500/40 text-amber-300 text-[11px] font-mono font-bold">
                   {displayKeywords.length}
                 </span>
                 <span className="text-[10px] font-mono text-slate-500">
                   / {maxKw} max
                 </span>
-                <span className="px-2 py-0.5 rounded bg-amber-950/70 border border-amber-600/60 text-amber-300 text-[10px] font-semibold">
-                  First 10 (#1–#10) = Highest Search Weight
-                </span>
+                {isZedgeMode ? (
+                  <span className="px-2 py-0.5 rounded bg-emerald-950/70 border border-emerald-700/60 text-emerald-300 text-[10px] font-semibold">
+                    2–10 Tags Required · Mix: 3–4 Subject + 2–3 Style/Mood + 2–3 Broad Category
+                  </span>
+                ) : (
+                  <span className="px-2 py-0.5 rounded bg-amber-950/70 border border-amber-600/60 text-amber-300 text-[10px] font-semibold">
+                    First 10 (#1–#10) = Highest Search Weight
+                  </span>
+                )}
               </div>
 
               <div className="flex flex-wrap items-center gap-1.5">
@@ -436,12 +499,12 @@ export const ImageResultCard: React.FC<ImageResultCardProps> = ({
                     {copiedField === 'top10' ? (
                       <>
                         <Check className="w-3 h-3 text-emerald-400" />
-                        <span>Copied Top 10</span>
+                        <span>{isZedgeMode ? 'Copied 10 Tags' : 'Copied Top 10'}</span>
                       </>
                     ) : (
                       <>
                         <Copy className="w-3 h-3" />
-                        <span>Copy Top 10</span>
+                        <span>{isZedgeMode ? 'Copy 10 Tags' : 'Copy Top 10'}</span>
                       </>
                     )}
                   </button>
@@ -483,11 +546,14 @@ export const ImageResultCard: React.FC<ImageResultCardProps> = ({
               <div className="flex flex-wrap items-center gap-1.5">
                 {displayKeywords.map((kw, kwIdx) => {
                   const isTop10 = kwIdx < 10;
+                  const zedgeRole = isZedgeMode ? getZedgeTagRole(kw, kwIdx) : null;
                   return (
                     <span
                       key={`${kw}-${kwIdx}`}
                       title={
-                        isTop10
+                        isZedgeMode
+                          ? `Zedge Tag #${kwIdx + 1} (${zedgeRole})`
+                          : isTop10
                           ? `Top 10 Most Important Keyword (#${kwIdx + 1} highest search ranking weight)`
                           : `Keyword #${kwIdx + 1} (click ↑ to promote to #1 in Top 10)`
                       }
@@ -500,6 +566,11 @@ export const ImageResultCard: React.FC<ImageResultCardProps> = ({
                       {isTop10 && (
                         <span className="px-1 rounded-full bg-amber-400 text-slate-950 font-mono text-[9px] font-extrabold leading-tight">
                           #{kwIdx + 1}
+                        </span>
+                      )}
+                      {zedgeRole && (
+                        <span className="px-1 rounded bg-slate-950/60 text-sky-200 font-mono text-[9px]">
+                          {zedgeRole}
                         </span>
                       )}
                       <span>{kw}</span>

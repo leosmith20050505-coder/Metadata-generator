@@ -1356,6 +1356,54 @@ export default function App() {
                 })}
               </div>
 
+              {/* Official Zedge Help Center Guidelines Summary when Zedge is active */}
+              {activeProfile.id === 'zedge' && (
+                <div
+                  data-testid="zedge-help-center-guidelines"
+                  className="rounded border border-sky-800/70 bg-sky-950/35 px-3 py-2.5 text-[11px] text-slate-200 flex flex-col gap-1.5"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-semibold text-sky-300">
+                      Zedge Upload Metadata &amp; Content Policy Rules (Official Help Center)
+                    </span>
+                    <a
+                      href="https://help.zedge.net/hc/en-us"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sky-400 hover:text-sky-300 underline font-mono text-[10px]"
+                    >
+                      help.zedge.net/hc/en-us ↗
+                    </a>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-2 text-[10.5px] text-slate-300">
+                    <div className="rounded bg-[#070B13]/80 border border-[#1E2A3D] p-2">
+                      <div className="font-semibold text-amber-300">
+                        1. Title Formula (3–5 Words)
+                      </div>
+                      <p className="text-slate-400 mt-0.5">
+                        [Style/Mood] + [Main Subject] + [Color/Tech Spec]. No word spam, all-caps, or copyrighted brand/character names.
+                      </p>
+                    </div>
+                    <div className="rounded bg-[#070B13]/80 border border-[#1E2A3D] p-2">
+                      <div className="font-semibold text-emerald-300">
+                        2. Tagging Strategy (2–10 Tags Required)
+                      </div>
+                      <p className="text-slate-400 mt-0.5">
+                        Fill all 10 slots: 3–4 Specific Subject tags + 2–3 Style/Color/Mood tags + 2–3 Broad Category tags.
+                      </p>
+                    </div>
+                    <div className="rounded bg-[#070B13]/80 border border-[#1E2A3D] p-2">
+                      <div className="font-semibold text-sky-300">
+                        3. Strict Moderation &amp; Descriptions
+                      </div>
+                      <p className="text-slate-400 mt-0.5">
+                        Complete sentences in descriptions (no keyword blocks). Zero tolerance for misleading bait, promo tags, or unlicensed IP.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )}
+
               {/* Large Bordered Drag-and-Drop Upload Panel (#dropZone) */}
               <div
                 id="dropZone"

@@ -29,6 +29,12 @@ import {
   adaptMetadataToPlatform,
   buildCustomTemplateCSV,
   buildPlatformBatchCSV,
+  buildZedgeConciseTitle,
+  buildZedgeSearchTags,
+  buildZedgeSentenceDescription,
+  getZedgeTagRole,
+  isKeywordStuffedDescription,
+  isProhibitedZedgeTag,
 } from './platformProfiles';
 import {
   applyBulkMetadataEdit,
@@ -253,7 +259,8 @@ test('DEFAULT_PLATFORM_PROFILES defines all 19 requested platforms (including Ze
   assert.equal(zedge.name, 'Zedge');
   assert.equal(zedge.verificationStatus, 'provisional');
   assert.equal(zedge.titleRules.maxLength, 60);
-  assert.equal(zedge.keywordRules.maxCount, 25);
+  assert.equal(zedge.keywordRules.minCount, 2);
+  assert.equal(zedge.keywordRules.maxCount, 10);
   assert.deepEqual(zedge.csvHeaders, [
     'Filename',
     'Wallpaper Title',
@@ -312,7 +319,12 @@ test('adaptMetadataToPlatform enforces platform-specific title length, keyword c
     height: 2560,
   });
   assert.ok(zedgeAdapted.title.length <= 60);
-  assert.equal(zedgeAdapted.keywords.length, 25);
+  const zedgeTitleWordCount = zedgeAdapted.title.split(/\s+/).length;
+  assert.ok(
+    zedgeTitleWordCount >= 3 && zedgeTitleWordCount <= 5,
+    `Expected Zedge title to have 3-5 words, got ${zedgeTitleWordCount}: "${zedgeAdapted.title}"`
+  );
+  assert.equal(zedgeAdapted.keywords.length, 10);
   assert.ok(zedgeAdapted.keywords.includes('wallpaper'));
   assert.ok(zedgeAdapted.keywords.includes('ai art'));
   assert.equal(zedgeAdapted.category, 'Nature & Landscapes');
@@ -1133,6 +1145,82 @@ test('Desktop Application package builder: builds valid ZIP archive with Windows
   assert.ok(ghZipText.includes('public/.nojekyll'));
   assert.ok(ghZipText.includes('GITHUB-HOSTING-GUIDE.md'));
 });
+
+test('Zedge Help Center Upload Metadata Rules: 3-5 word Title Formula, 10-Tag Mix Strategy, Prohibited Bait/Promo Tag Blocking, and Complete-Sentence Description Policy', () => {
+  const spammySampleMeta = {
+    title: 'Car Car Sports Car Wallpaper HD 4K Free Download iPhone Neon Cyberpunk Rain City',
+    description: 'car, sports car, neon, dark, 4k, free download, iphone, best seller, wallpaper',
+    keywords: [
+      'free download',
+      'best seller',
+      'iphone',
+      'anime',
+      'tiktok',
+      '@creatorhandle',
+      'sports car',
+      'rain city',
+      'street reflection',
+      'headlights',
+      'neon',
+      'cyberpunk',
+      'amoled',
+      'wallpaper',
+      'aesthetic',
+      'dark',
+    ],
+    category: 'Transport' as const,
+    contentType: 'Illustration' as const,
+    generativeAIDisclosure: {
+      isLikelyGenerativeAI: false,
+      confidence: 'High' as const,
+      suggestion: 'Original artwork',
+      checklistNote: 'No AI disclosure needed',
+    },
+  };
+
+  // 1. Title Formula: 3-5 words, no duplicate word spam, no "Free"/"HD"/"4K"/"iPhone"
+  const conciseTitle = buildZedgeConciseTitle(spammySampleMeta);
+  const words = conciseTitle.split(/\s+/);
+  assert.ok(words.length >= 3 && words.length <= 5, `Expected 3-5 words, got "${conciseTitle}"`);
+  assert.equal(new Set(words.map((w) => w.toLowerCase())).size, words.length);
+  assert.ok(!conciseTitle.toLowerCase().includes('free'));
+  assert.ok(!conciseTitle.toLowerCase().includes('iphone'));
+  assert.ok(!conciseTitle.toLowerCase().includes('wallpaper'));
+
+  // 2. Tagging Strategy: 10 tags blending Subject + Style/Color/Mood + Broad Category, blocking all prohibited bait/promo tags
+  const zedgeTags = buildZedgeSearchTags(spammySampleMeta, 10);
+  assert.equal(zedgeTags.length, 10);
+  assert.ok(!zedgeTags.includes('free download'));
+  assert.ok(!zedgeTags.includes('best seller'));
+  assert.ok(!zedgeTags.includes('iphone'));
+  assert.ok(!zedgeTags.includes('anime'));
+  assert.ok(!zedgeTags.includes('tiktok'));
+  assert.ok(zedgeTags.includes('sports car'));
+  assert.ok(zedgeTags.includes('neon') || zedgeTags.includes('amoled'));
+  assert.ok(zedgeTags.includes('wallpaper'));
+
+  assert.equal(isProhibitedZedgeTag('free download'), true);
+  assert.equal(isProhibitedZedgeTag('best seller'), true);
+  assert.equal(isProhibitedZedgeTag('iphone'), true);
+  assert.equal(isProhibitedZedgeTag('anime', 'Alpine Mountain Lake Sunrise'), true);
+  assert.equal(isProhibitedZedgeTag('anime', 'Anime Manga Cyberpunk Character'), false);
+  assert.equal(getZedgeTagRole('sports car', 0), 'Subject');
+  assert.equal(getZedgeTagRole('amoled', 4), 'Style/Mood');
+  assert.equal(getZedgeTagRole('wallpaper', 8), 'Broad');
+
+  // 3. Description Field Policy: detects comma-stuffed keyword list and rewrites into a complete sentence
+  assert.equal(isKeywordStuffedDescription(spammySampleMeta.description), true);
+  const sentenceDesc = buildZedgeSentenceDescription(
+    spammySampleMeta,
+    conciseTitle,
+    'Cars & Vehicles',
+    300
+  );
+  assert.equal(isKeywordStuffedDescription(sentenceDesc), false);
+  assert.ok(sentenceDesc.endsWith('.'));
+  assert.ok(sentenceDesc.includes(conciseTitle));
+});
+
 
 
 
