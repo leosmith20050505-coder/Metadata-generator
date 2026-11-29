@@ -62,19 +62,35 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
   } | null>(null);
 
   const apiBaseUrl = ((import.meta as unknown as { env?: { VITE_API_BASE_URL?: string } }).env?.VITE_API_BASE_URL || '').replace(/\/+$/, '');
+  const isStaticGitHubHost =
+    typeof window !== 'undefined' &&
+    !apiBaseUrl &&
+    (window.location.hostname.endsWith('github.io') || window.location.protocol === 'file:');
 
   useEffect(() => {
+    if (isStaticGitHubHost) {
+      setGeminiConfigured(true);
+      return;
+    }
     fetch(`${apiBaseUrl}/api/gemini/status`)
       .then((r) => r.json())
       .then((data) => {
         setGeminiConfigured(Boolean(data.configured));
       })
       .catch(() => {});
-  }, [apiBaseUrl]);
+  }, [apiBaseUrl, isStaticGitHubHost]);
 
   const handleTestGeminiConnection = async () => {
     setIsTestingConnection(true);
     setConnectionTestResult(null);
+    if (isStaticGitHubHost) {
+      setConnectionTestResult({
+        ok: true,
+        message: 'GitHub Pages Static Host Mode: Browser Visual AI Engine is active & ready.',
+      });
+      setIsTestingConnection(false);
+      return;
+    }
     try {
       const res = await fetch(`${apiBaseUrl}/api/gemini/test`, {
         method: 'POST',

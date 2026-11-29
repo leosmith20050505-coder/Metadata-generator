@@ -121,8 +121,8 @@ export const DesktopAppModal: React.FC<DesktopAppModalProps> = ({
   onInstallPWA,
   onDownloadDesktopBundle,
 }) => {
-  const [githubUser, setGithubUser] = useState('leosmith20050505');
-  const [githubRepo, setGithubRepo] = useState('stock-metadata-studio');
+  const [githubUser, setGithubUser] = useState('leosmith20050505-coder');
+  const [githubRepo, setGithubRepo] = useState('Metadata-generator');
   const [copiedGitCmds, setCopiedGitCmds] = useState(false);
 
   if (!isOpen) return null;

@@ -21,9 +21,40 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   </head>
-  <body>
+  <body class="bg-[#06090F] text-slate-100">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+      (function () {
+        var loadedFallback = false;
+        function loadPrebuiltBundle() {
+          if (loadedFallback) return;
+          loadedFallback = true;
+          var css = document.createElement('link');
+          css.rel = 'stylesheet';
+          css.href = './public/github-pages-bundle/app.css';
+          document.head.appendChild(css);
+
+          var js = document.createElement('script');
+          js.type = 'module';
+          js.src = './public/github-pages-bundle/app.js';
+          document.body.appendChild(js);
+        }
+
+        var rawEntry = document.querySelector('script[src="/src/main.tsx"]');
+        if (rawEntry) {
+          var host = window.location.hostname;
+          var isStaticHost =
+            host.indexOf('github.io') !== -1 ||
+            window.location.protocol === 'file:';
+          if (isStaticHost) {
+            loadPrebuiltBundle();
+          } else {
+            rawEntry.addEventListener('error', loadPrebuiltBundle);
+          }
+        }
+      })();
+    </script>
   </body>
 </html>
 

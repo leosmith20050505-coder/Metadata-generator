@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Adobe Stock Metadata Studio — Extension Relay Bridge</title>
+  </head>
+  <body>
+    <script>
+      /**
+       * Relay bridge hosted on https://*.run.app/chrome-extension/relay.html
+       * Bridges messages between the Google AI Studio preview iframe (*.scf.usercontent.goog)
+       * and the Companion Chrome Extension content script (app-bridge.js) injected into *.run.app frames.
+       */
+      (function initExtensionRelay() {
+        var SOURCE_APP = 'ADOBE_STOCK_METADATA_STUDIO_APP';
+        var SOURCE_EXT = 'ADOBE_STOCK_METADATA_STUDIO_EXTENSION';
+
+        function forwardToParentOrOpener(payload) {
+          try {
+            if (window.parent && window.parent !== window) {
+              window.parent.postMessage(payload, '*');
+            }
+          } catch (e) {}
+          try {
+            if (window.opener && !window.opener.closed) {
+              window.opener.postMessage(payload, '*');
+            }
+          } catch (e) {}
+        }
+
+        window.addEventListener('message', function (event) {
+          var data = event.data;
+          if (!data || typeof data !== 'object') return;
+
+          // 1. Message emitted by app-bridge.js inside this *.run.app window -> forward up to parent React app
+          if (event.source === window && data.source === SOURCE_EXT) {
+            forwardToParentOrOpener({
+              source: data.source,
+              type: data.type,
+              version: data.version,
+              payload: data.payload,
+              relayedFromRunApp: true,
+              relayOrigin: window.location.origin,
+            });
+            return;
+          }
+
+          // 2. Message received from parent React app (*.scf.usercontent.goog) -> re-post on own window
+          // so v1.0.0 app-bridge.js sees event.source === window && event.origin === window.location.origin
+          if (event.source !== window && data.source === SOURCE_APP) {
+            window.postMessage(
+              {
+                source: SOURCE_APP,
+                type: data.type,
+                payload: data.payload,
+              },
+              window.location.origin
+            );
+          }
+        });
+
+        function pingLocalAppBridge() {
+          try {
+            var domVer =
+              document.documentElement &&
+              document.documentElement.getAttribute('data-adobe-stock-companion-ext');
+            if (domVer) {
+              forwardToParentOrOpener({
+                source: SOURCE_EXT,
+                type: 'EXTENSION_READY',
+                version: domVer,
+                relayedFromRunApp: true,
+                relayOrigin: window.location.origin,
+              });
+            }
+          } catch (e) {}
+
+          window.postMessage(
+            {
+              source: SOURCE_APP,
+              type: 'PING_EXTENSION',
+            },
+            window.location.origin
+          );
+        }
+
+        pingLocalAppBridge();
+        setTimeout(pingLocalAppBridge, 250);
+        setTimeout(pingLocalAppBridge, 800);
+        setTimeout(pingLocalAppBridge, 1800);
+        setInterval(pingLocalAppBridge, 3000);
+      })();
+    </script>
+  </body>
+</html>

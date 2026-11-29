@@ -677,9 +677,16 @@ export default function App() {
       return true;
     }
 
+    const apiBaseUrl = ((import.meta as unknown as { env?: { VITE_API_BASE_URL?: string } }).env?.VITE_API_BASE_URL || '').replace(/\/+$/, '');
+    const isStaticGitHubHost =
+      typeof window !== 'undefined' &&
+      !apiBaseUrl &&
+      (window.location.hostname.endsWith('github.io') || window.location.protocol === 'file:');
+
     if (
       generatorSettings.processingMode === 'local-ai' ||
-      generatorSettings.filenameOnlyMode
+      generatorSettings.filenameOnlyMode ||
+      isStaticGitHubHost
     ) {
       const localMetadata = applyCategoryAndContentOverrides(
         generateLocalHeuristicMetadata({
@@ -724,7 +731,6 @@ export default function App() {
         prev.map((j) => (j.id === jobId ? { ...j, progress: 45 } : j))
       );
 
-      const apiBaseUrl = ((import.meta as unknown as { env?: { VITE_API_BASE_URL?: string } }).env?.VITE_API_BASE_URL || '').replace(/\/+$/, '');
       const response = await fetch(`${apiBaseUrl}/api/metadata/analyze`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
