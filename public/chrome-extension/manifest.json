@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Adobe Stock Metadata Studio — Visual Similarity Companion",
+  "version": "1.1.0",
+  "description": "Personal companion extension for one-click Adobe Stock visual similarity checking without an Adobe API key.",
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://stock.adobe.com/*",
+    "https://*.stock.adobe.com/*",
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "exclude_matches": [
+        "https://stock.adobe.com/*",
+        "https://*.stock.adobe.com/*"
+      ],
+      "js": ["app-bridge.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "https://stock.adobe.com/*",
+        "https://*.stock.adobe.com/*"
+      ],
+      "js": ["adobe-content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
